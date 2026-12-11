@@ -1,0 +1,91 @@
+{
+  "schemeVersion": "0.1.0",
+  "concepts": {
+    "resolution": {
+      "label": {
+        "ko": "resolution과 격자 간격",
+        "en": "Resolution and grid spacing"
+      },
+      "aliases": {
+        "ko": [
+          "해상도",
+          "파장당 격자 수"
+        ],
+        "en": [
+          "pixels per wavelength",
+          "grid resolution"
+        ]
+      },
+      "edges": {
+        "related": [
+          "convergence-check"
+        ]
+      }
+    },
+    "convergence-check": {
+      "label": {
+        "ko": "수렴 확인",
+        "en": "Convergence checks"
+      },
+      "aliases": {},
+      "edges": {
+        "related": [
+          "resolution"
+        ]
+      }
+    },
+    "dft-accumulation": {
+      "label": {
+        "ko": "DFT 누적 (주파수 영역 장)",
+        "en": "DFT accumulation (frequency-domain fields)"
+      },
+      "aliases": {},
+      "edges": {}
+    },
+    "mode-decomposition": {
+      "label": {
+        "ko": "모드 분해",
+        "en": "Mode decomposition"
+      },
+      "aliases": {
+        "ko": [
+          "모드 계수",
+          "S-parameter"
+        ],
+        "en": [
+          "mode coefficients",
+          "S-parameters"
+        ]
+      },
+      "edges": {
+        "broader": [
+          "dft-accumulation"
+        ],
+        "requires": [
+          "dft-accumulation"
+        ],
+        "contrasts_with": [
+          "flux-spectrum"
+        ]
+      }
+    },
+    "flux-spectrum": {
+      "label": {
+        "ko": "flux 스펙트럼",
+        "en": "Flux spectra"
+      },
+      "aliases": {},
+      "edges": {
+        "broader": [
+          "dft-accumulation"
+        ],
+        "requires": [
+          "dft-accumulation"
+        ],
+        "contrasts_with": [
+          "mode-decomposition"
+        ]
+      }
+    }
+  }
+}

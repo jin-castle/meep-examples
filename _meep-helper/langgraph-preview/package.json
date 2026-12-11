@@ -1,0 +1,12 @@
+{
+  "name": "meep-helper-langgraph-preview",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test ../answer.test.mjs *.test.mjs"
+  },
+  "dependencies": {
+    "@langchain/langgraph": "1.7.8"
+  }
+}

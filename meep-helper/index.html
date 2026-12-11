@@ -2,34 +2,88 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Ask about the silicon waveguide FDTD tutorial. Find beginner explanations for grid resolution, DFT fields, transmission, and reflection with links to the official Meep documentation.">
-  <title>Meep Helper | Material Agenteer</title>
-  <link rel="stylesheet" href="styles.css">
-  <script type="module" src="app.mjs"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Find the right grid resolution and interpret waveguide FDTD results with Meep Helper and official Meep sources.">
+  <title>Meep Helper · Material Agenteer</title>
+  <link rel="stylesheet" href="widget.45f0e6759eee.css">
+  <script type="module" src="widget.BKKHXU6V.js"></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="https://materialagenteer.tistory.com/">Material Agenteer</a>
-    <button id="language" type="button" lang="ko" disabled>한국어</button>
+    <a class="site-name" href="https://materialagenteer.tistory.com/">Material Agenteer</a>
   </header>
-  <main>
-    <h1>Meep Helper</h1>
-    <p id="intro">Ask about the silicon waveguide simulation. Each explanation links to the official Meep docs.</p>
-    <a id="lesson" href="https://materialagenteer.tistory.com/1">Back to the waveguide tutorial</a>
-    <section class="panel" aria-labelledby="form-heading">
-      <h2 id="form-heading">Ask a question</h2>
-      <div class="examples" aria-label="Example questions" id="examples"></div>
-      <form id="ask">
-        <label for="question" id="prompt">Your question</label>
-        <textarea id="question" required rows="3" maxlength="320" placeholder="Why did the reflection change when I doubled the resolution?"></textarea>
-        <button type="submit" id="submit" disabled>Ask Meep Helper</button>
+
+  <div class="page-grid">
+    <aside class="sidebar" aria-label="About the tutorial">
+      <section class="side-card">
+        <h2>Material Agenteer</h2>
+        <p>Open-source simulation, materials design, and AI agents.</p>
+        <a href="https://materialagenteer.tistory.com/">Visit the blog <span aria-hidden="true">↗</span></a>
+      </section>
+      <nav class="side-card" aria-label="On this page">
+        <h2>On this page</h2>
+        <a href="#grid">Grid resolution</a>
+        <a href="#field">DFT field</a>
+        <a href="#power">Transmission and reflection</a>
+      </nav>
+    </aside>
+
+    <main class="tutorial">
+      <p class="category">Open-Source Simulations</p>
+      <h1>Silicon Waveguide<br class="desktop-break"> FDTD in Meep</h1>
+      <p class="intro">Follow light through a straight silicon waveguide, then use Meep Helper to make sense of the field plots and power results.</p>
+      <a class="article-link" href="https://materialagenteer.tistory.com/1">Read the published tutorial <span aria-hidden="true">↗</span></a>
+
+      <figure class="demo-figure">
+        <div class="waveguide-art" role="img" aria-label="Schematic of light traveling right through a silicon guide past the input and output monitors">
+          <span class="guide"></span><span class="light-pulse"></span>
+          <span class="monitor monitor-input">Input</span><span class="monitor monitor-output">Output</span>
+        </div>
+        <figcaption>Waveguide schematic &middot; Monitor positions shown for illustration</figcaption>
+      </figure>
+
+      <section class="topics" aria-label="Ask about these topics">
+        <div class="topic" id="grid"><h2>Grid resolution</h2><p>Compare the same guide on two simulation grids.</p></div>
+        <div class="topic" id="field"><h2>DFT field</h2><p>Read the electric field at a selected wavelength.</p></div>
+        <div class="topic" id="power"><h2>Transmission and reflection</h2><p>See how much power travels forward or comes back.</p></div>
+      </section>
+    </main>
+  </div>
+
+  <button class="launcher" id="launcher" type="button" aria-label="Open Meep Helper" aria-expanded="false" aria-controls="helper" disabled>
+    <span class="launcher-hint" id="launcher-hint" aria-hidden="true">Ask Meep Helper</span>
+    <span class="bulb" aria-hidden="true"><span class="bulb-rays"></span><span class="bulb-glass"><span class="bulb-face"></span></span><span class="bulb-base"></span></span>
+  </button>
+
+  <section class="helper" id="helper" role="dialog" aria-labelledby="helper-title" hidden>
+    <header class="helper-header">
+      <span class="bulb bulb-small" aria-hidden="true"><span class="bulb-rays"></span><span class="bulb-glass"><span class="bulb-face"></span></span><span class="bulb-base"></span></span>
+      <div class="helper-heading">
+        <h2 id="helper-title" tabindex="-1">Meep Helper</h2>
+        <p id="helper-subtitle">Meep 1.33.0 official docs</p>
+      </div>
+      <button class="utility-button" type="button" id="translate" lang="ko">한국어</button>
+      <button class="icon-button" type="button" id="close" aria-label="Close Meep Helper">×</button>
+    </header>
+
+    <div class="conversation" id="conversation">
+      <p class="welcome" id="welcome">Hi! Ask me about the waveguide simulation, or pick a question to get started.</p>
+      <div class="starters" id="starters" role="group" aria-label="Example questions"></div>
+      <div id="transcript" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions"></div>
+    </div>
+
+    <footer class="helper-footer">
+      <div class="pending-status" id="pending-status" role="status"></div>
+      <form id="chat-form">
+        <label for="question" class="sr-only" id="input-label">Your question</label>
+        <textarea id="question" placeholder="Ask a question or follow up…" rows="1" maxlength="320" required></textarea>
+        <button type="submit" id="send" aria-label="Send question"><span aria-hidden="true">↑</span></button>
       </form>
-      <p class="note" id="scope">Searches selected sections of the Meep 1.33.0 docs. Questions stay in your browser.</p>
-      <noscript><p>Enable JavaScript to search the selected documentation. <a href="https://meep.readthedocs.io/en/stable/">Read the Meep docs</a>.</p></noscript>
-    </section>
-    <p class="sr-only" id="status" role="status"></p>
-    <section id="results" aria-label="Answer" hidden></section>
-  </main>
+      <div class="footer-row">
+        <p id="local-note">This conversation stays in your browser tab.</p>
+        <button type="button" id="reset" disabled>New chat</button>
+      </div>
+    </footer>
+  </section>
 </body>
 </html>
