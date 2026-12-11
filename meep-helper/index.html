@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Ask about the silicon waveguide FDTD tutorial. Find beginner explanations for grid resolution, DFT fields, transmission, and reflection with links to the official Meep documentation.">
+  <title>Meep Helper | Material Agenteer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="https://materialagenteer.tistory.com/">Material Agenteer</a>
+    <button id="language" type="button" lang="ko" disabled>한국어</button>
+  </header>
+  <main>
+    <h1>Meep Helper</h1>
+    <p id="intro">Ask about the silicon waveguide simulation. Each explanation links to the official Meep docs.</p>
+    <a id="lesson" href="https://materialagenteer.tistory.com/1">Back to the waveguide tutorial</a>
+    <section class="panel" aria-labelledby="form-heading">
+      <h2 id="form-heading">Ask a question</h2>
+      <div class="examples" aria-label="Example questions" id="examples"></div>
+      <form id="ask">
+        <label for="question" id="prompt">Your question</label>
+        <textarea id="question" required rows="3" maxlength="320" placeholder="Why did the reflection change when I doubled the resolution?"></textarea>
+        <button type="submit" id="submit" disabled>Ask Meep Helper</button>
+      </form>
+      <p class="note" id="scope">Searches selected sections of the Meep 1.33.0 docs. Questions stay in your browser.</p>
+      <noscript><p>Enable JavaScript to search the selected documentation. <a href="https://meep.readthedocs.io/en/stable/">Read the Meep docs</a>.</p></noscript>
+    </section>
+    <p class="sr-only" id="status" role="status"></p>
+    <section id="results" aria-label="Answer" hidden></section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,35 @@
+:root {
+  color-scheme: light;
+  font: 100%/1.6 system-ui, -apple-system, sans-serif;
+  color: #202543;
+  background: #f2f1fa;
+  --muted: #505572;
+  --accent: #38327d;
+  --border: #d6d3e8;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main, .site-header { width: min(100% - 2rem, 48rem); margin-inline: auto; }
+.site-header { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: 1rem 0; border-bottom: 1px solid var(--border); }
+main { padding: 1.25rem 0 4rem; }
+h1 { font-size: clamp(2rem, 7vw, 3rem); line-height: 1.2; margin: 0 0 .5rem; }
+h2 { font-size: 1.2rem; line-height: 1.35; margin: 0; }
+p { margin: .55rem 0; }
+a { color: var(--accent); text-underline-offset: .15em; }
+.brand { font-weight: 680; }
+.panel, .answer-card { padding: clamp(1rem, 4vw, 1.5rem); border: 1px solid var(--border); border-radius: 1rem; background: white; }
+.panel { margin-top: 1.5rem; }
+.answer-card { border-left: .25rem solid #8276ca; margin-top: 1rem; overflow-wrap: anywhere; }
+.examples { display: flex; flex-wrap: wrap; gap: .5rem; margin: .85rem 0 1rem; }
+button, textarea { font: inherit; }
+button { color: var(--accent); padding: .49rem .82rem; min-height: 2.75rem; border: 1px solid #c0bade; border-radius: .65rem; background: #f2effc; cursor: pointer; }
+button:hover { background: #e7e1fb; }
+button:disabled { opacity: .68; cursor: default; }
+button[type='submit'] { background: var(--accent); color: white; margin-top: .65rem; }
+button[type='submit']:hover { background: #292459; }
+textarea { display: block; width: 100%; min-height: 6rem; margin: .25rem 0 0; padding: .65rem; border-radius: .55rem; border: 1px solid #aaa4c6; resize: vertical; color: inherit; }
+:focus-visible { outline: 3px solid #6254b8; outline-offset: 3px; }
+.note { font-size: .9rem; color: var(--muted); margin-top: .75rem; }
+.answer-card h3 { font-size: .95rem; margin: .8rem 0 0; }
+.answer-card ul { margin: .15rem 0 .65rem; padding-left: 1.3rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
