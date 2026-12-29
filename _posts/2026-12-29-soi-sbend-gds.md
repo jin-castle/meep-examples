@@ -28,9 +28,14 @@ excerpt: "220 nm SOI 실리콘 포토닉스 칩의 기본 배선 소자인 S-Ben
 실리콘 포토닉스 칩 위에서 빛이 다니는 도파로는 전자 회로의 구리 배선과 같습니다. 대부분의 상용 광반도체 파운드리는 **220 nm SOI(Silicon-on-Insulator)** 표준 웨이퍼를 쓰는데, 유리(`SiO2`, 굴절률 `1.44`) 속에 폭 `500 nm`, 두께 `220 nm`짜리 실리콘 선(`Si`, 굴절률 `3.48`)을 묻어 `1550 nm` 적외선 빛을 가두어 보냅니다.
 
 칩 위에서 부품들을 연결하다 보면 높이가 서로 어긋난 두 포트를 이어야 할 때가 아주 많습니다.
-- 방향성 결합기(Directional Coupler)에서 두 도파로를 `100~200 nm` 간격으로 바짝 붙였다가 다시 벌릴 때,
-- 마하-젠더 변조기(MZM)에서 하나의 입력을 두 갈래 팔로 넓게 벌릴 때,
+- 방향성 결합기(Directional Coupler)에서 두 도파로를 `100~220 nm` 간격으로 바짝 붙였다가 다시 벌릴 때,
+- 마하-젠더 변조기(MZM)에서 금속 전극을 올리기 위해 하나의 입력을 두 갈래 팔로 넓게 벌릴 때,
 - 칩 안쪽의 촘촘한 회로들을 `127 µm` 간격의 외부 광섬유 어레이 포트로 펼칠 때 모두 **S-Bend**가 들어갑니다.
+
+<figure class="lesson-figure">
+<a href="{{ '/assets/meep/29/00_sbend_applications.ko.png' | relative_url }}" data-lightbox><img src="{{ '/assets/meep/29/00_sbend_applications.ko.png' | relative_url }}" alt="gdsfactory로 생성한 220 nm SOI 실리콘 칩의 3가지 대표 S-Bend 응용 회로: (a) 방향성 결합기, (b) 마하-젠더 변조기·스위치, (c) 칩-광섬유 어레이 팬아웃" loading="eager"></a>
+<figcaption>gdsfactory 부품(bend_s, mmi1x2, straight, taper)으로 직접 그린 세 가지 대표 광회로. 주황색으로 표시된 S-Bend가 도파로 간격을 좁히고 넓히는 모든 연결부에 쓰입니다.</figcaption>
+</figure>
 
 문제는 **가로 길이 `L`을 얼마나 줄 것인가**입니다. `L`을 너무 짧게 잡으면 커브가 급해져 빛이 유리 밖으로 새어 나가고, 필요 이상으로 길게 잡으면 수백 개의 S-Bend가 비싼 칩 면적을 낭비합니다.
 

@@ -28,9 +28,14 @@ excerpt: "Design a 220 nm SOI silicon S-bend in gdsfactory (.gds), load the mask
 On a silicon photonics chip, waveguides route infrared laser light the way copper traces route electricity. Most commercial foundries fabricate chips on a **220 nm silicon-on-insulator (SOI)** wafer: a `500 nm`-wide, `220 nm`-thick silicon wire (`n = 3.48`) encased in `SiO2` glass (`n = 1.44`) to carry `1550 nm` telecom light.
 
 Whenever two components sit at different vertical positions on a chip, an **S-bend** shifts the waveguide sideways smoothly without sharp corners:
-- Bringing two waveguides within `100–200 nm` inside a **directional coupler** and separating them afterward,
-- Splitting one input into the two arms of a **Mach–Zehnder modulator**,
+- Bringing two waveguides within `100–220 nm` inside a **directional coupler** and separating them afterward,
+- Splitting one input into two widely spaced arms in a **Mach–Zehnder modulator** so metal electrodes fit cleanly without optical loss,
 - Fanning tightly packed on-chip waveguides out to **`127 µm`-pitch optical fiber arrays**.
+
+<figure class="lesson-figure">
+<a href="{{ '/assets/meep/29/00_sbend_applications.en.png' | relative_url }}" data-lightbox><img src="{{ '/assets/meep/29/00_sbend_applications.en.png' | relative_url }}" alt="Three gdsfactory 220 nm SOI photonic circuits highlighting S-bend transitions in orange: (a) directional coupler, (b) Mach-Zehnder modulator and switch, and (c) 4-channel chip-to-fiber array fan-out" loading="eager"></a>
+<figcaption>Three real gdsfactory layouts (bend_s, mmi1x2, straight, taper) showing S-bend transitions highlighted in orange wherever waveguides change vertical spacing.</figcaption>
+</figure>
 
 The key design trade-off is **horizontal length `L`**: make `L` too short and light leaks out at the sharp turns; make `L` too long and hundreds of bends waste chip area.
 
