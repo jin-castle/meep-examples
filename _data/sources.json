@@ -400,6 +400,18 @@
     "contribution": {"ko": "고정 k(공식 예제)와 고정 ω(논문 Fig. 1c) 곡선의 분리, Maxwell 응력 텐서와 MPB Eq.1의 교차검증, 해상도 사다리, 모드 단면과 시간 영역 GIF를 구성했습니다.", "en": "Separation of the fixed-k (official example) and fixed-ω (paper Fig. 1c) curves, Maxwell stress tensor versus MPB Eq.1 cross-check, a resolution ladder, mode cross sections and a time-domain GIF."}
   },
   {
+    "id": "29", "part": 29, "url": "/soi-sbend-gds/",
+    "title": {"ko": "220 nm SOI S-Bend와 GDSII 라운드트립 검증", "en": "220 nm SOI S-bend from GDSII layout to 3D S-parameters"},
+    "files": ["code/soi_sbend_gds.py", "code/soi_sbend_fdtdx.py", "assets/gds/soi_sbend.gds", "notebooks/Track6_01_SOI_SBend_GDS_FDTDX.ipynb"],
+    "references": [
+      {"label": "Meep · GDSII Import", "url": "https://meep.readthedocs.io/en/latest/Python_Tutorials/GDS_Import/"},
+      {"label": "Meep · coupler.py", "url": "https://github.com/NanoComp/meep/blob/master/python/examples/coupler.py"},
+      {"label": "gdsfactory · photonics layout framework", "url": "https://gdsfactory.github.io/gdsfactory/"},
+      {"label": "fdtdx · JAX 3D FDTD solver", "url": "https://github.com/ymahlau/fdtdx"}
+    ],
+    "contribution": {"ko": "gdsfactory 5-레이어 GDSII 테스트벤치(soi_sbend.gds) 제작, gdstk 폴리곤 변환, 220 nm SOI S-Bend의 Meep 2D 슬래브 EIM·Meep 3D SOI·JAX 기반 3D fdtdx 0.6.2 S-파라미터 교차검증, PML 절단 단면 반사 진단 및 Colab GPU 노트북을 새로 작성했습니다.", "en": "Newly authored a 5-layer gdsfactory GDSII testbench (soi_sbend.gds), gdstk polygon ingestion, Meep 2D Slab-EIM / Meep 3D 220 nm SOI / JAX 3D fdtdx 0.6.2 S-parameter cross-checks, a PML port-truncation facet diagnostic, and a Colab GPU notebook."}
+  },
+  {
     "id": "metalens", "url": "/metalens/",
     "title": {"ko": "메타렌즈 위상과 PB 위상", "en": "Metalens phase maps and PB phase"},
     "files": ["code/metalens_edge_patterns.py", "code/metalens_radius_layout.py", "code/metalens_three_types.py", "code/metalens_phase_anim.py", "code/metalens_ideal_pb.py"],

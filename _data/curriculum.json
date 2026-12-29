@@ -159,6 +159,26 @@
         "search": "27 Mode decomposition Checking modal power mode-decomposition",
         "alt": "Concept diagram of mode decomposition geometry and measurement"
       }
+    },
+    {
+      "part": "29",
+      "slug": "soi-sbend-gds",
+      "category": "guide",
+      "name": "220 nm SOI S-bend & GDSII",
+      "ko": {
+        "kicker": "29 · 실리콘 포토닉스 GDSII",
+        "title": "GDSII 레이아웃을 그대로 3D FDTD로 검증할 수 있을까요?",
+        "summary": "gdsfactory로 설계한 220 nm SOI S-Bend(.gds)를 gdstk로 읽어 Meep 2D/3D와 JAX fdtdx에서 S-파라미터와 DRC 곡률 경계를 교차검증합니다.",
+        "search": "29 silicon photonics SOI S-bend GDSII gdsfactory gdstk fdtdx S21 S11 DRC 실리콘 포토닉스",
+        "alt": "GDSII (1,0) 실리콘 S-Bend 도파로와 입출력 포트 모니터 평면을 보여 주는 개념도"
+      },
+      "en": {
+        "kicker": "29 · Silicon photonics GDSII",
+        "title": "Can a tape-out GDSII file drive 3D FDTD directly?",
+        "summary": "Export a 220 nm SOI S-bend (.gds) in gdsfactory, import via gdstk into Meep 2D/3D and JAX fdtdx, and benchmark S-parameters across the DRC knee.",
+        "search": "29 silicon photonics SOI S-bend GDSII gdsfactory gdstk fdtdx S21 S11 DRC",
+        "alt": "Concept diagram of a 220 nm SOI GDSII S-bend waveguide and port monitor planes"
+      }
     }
   ],
   "paths": [

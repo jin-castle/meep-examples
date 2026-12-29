@@ -250,5 +250,17 @@
       "question": "At fixed frequency f = 0.2 and gap s/a = 0.10, read the signs of the Meep forces for the symmetric and antisymmetric modes. Which way does each force act?",
       "answer": "The symmetric mode gives −0.92 (attraction) and the antisymmetric mode +0.500 (repulsion). Frequency and separation are fixed in this comparison."
     }
+  },
+  "29": {
+    "ko": {
+      "title": "GDSII S-Bend의 DRC 통과 길이와 솔버 교차검증 읽기",
+      "question": "1550 nm 표에서 L = 2.0 µm와 L = 8.0 µm의 3D Meep 삽입손실(IL)을 비교하고, PML 앞에서 절단된 GDS가 왜 10.98 dB의 낮은 반사손실을 보였는지 설명해 보세요.",
+      "answer": "3D Meep 삽입손실은 L = 2.0 µm(R_min = 0.65 µm, DRC 위반)의 1.469 dB에서 L = 8.0 µm(R_min = 6.67 µm, DRC 통과)의 0.0012 dB로 급감합니다. 포트 핀에서 실리콘 리드를 끊으면 PML 앞에서 코어-클래딩 단면 반사(~8%)가 발생해 반사손실이 41.6 dB(3D)/37.1 dB(2D)에서 10.98 dB로 악화됩니다."
+    },
+    "en": {
+      "title": "Read the DRC bend-radius knee and PML-truncation trap",
+      "question": "Compare the 1550 nm 3D Meep insertion loss at L = 2.0 µm versus L = 8.0 µm, and explain why truncating the GDS leads at the port pins drops return loss to 10.98 dB.",
+      "answer": "3D Meep insertion loss drops from 1.469 dB at L = 2.0 µm (R_min = 0.65 µm, DRC violation) to 0.0012 dB at L = 8.0 µm (R_min = 6.67 µm, DRC clean). Truncating silicon leads before PML creates an artificial silicon-to-oxide facet (~8% Fresnel reflection), collapsing return loss from 37–42 dB to 10.98 dB."
+    }
   }
 }

@@ -121,3 +121,8 @@
   note: "폭 1에서 2로 넓어지는 2D 도파로와 좁은 입력 쪽 모드 모니터를 그린 개념 애니메이션입니다. 화살표와 점은 방향만 나타내며 실제 모드·전력·Meep 장이 아닙니다."
   label_en: "A widening guide and its input-side modal monitor"
   note_en: "A concept loop of a 2D guide widening from width 1 to 2, with a modal monitor on the narrow input side. Arrows and markers show direction, not solved modes, power or Meep fields."
+"29":
+  label: "GDSII 폴리곤에서 불러온 220 nm SOI S-Bend(L = 2 µm 대 L = 8 µm)를 지나는 TE0 펄스"
+  note: "gdsfactory로 출력한 실제 .gds 다각형(Δy = 2.0 µm, 폭 0.50 µm)을 gdstk로 읽어 계산한 Meep 2D 슬래브 유효굴절률(n_slab = 2.8514, res = 32) 시간영역 Re(Ey)입니다. 왼쪽 L = 2 µm(R_min = 0.65 µm)는 방사 누설이 크고, 오른쪽 DRC 통과 L = 8 µm(R_min = 6.67 µm)는 코어를 따라 유도됩니다."
+  label_en: "A TE0 pulse propagating through imported GDSII 220 nm SOI S-bends (L = 2 µm vs. L = 8 µm)"
+  note_en: "Time-domain Meep Re(Ey) computed directly from gdsfactory-exported .gds polygons (Δy = 2.0 µm, width 0.50 µm, 2D Slab-EIM n_slab = 2.8514, res = 32). The tight L = 2 µm bend (R_min = 0.65 µm, left) radiates into cladding, whereas the DRC-clean L = 8 µm bend (R_min = 6.67 µm, right) guides cleanly."

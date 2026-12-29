@@ -94,5 +94,9 @@
   "27": {
     "ko": "넓어지는 도파로의 모드 분해",
     "en": "Modal analysis of a widening waveguide"
+  },
+  "29": {
+    "ko": "GDSII 레이아웃으로 검증하는 실리콘 S-Bend",
+    "en": "Silicon S-bend verified from its GDSII layout"
   }
 }
