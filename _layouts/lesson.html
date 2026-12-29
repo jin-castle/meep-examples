@@ -56,7 +56,7 @@
           {% if before_post %}<a href="{{ before_post.url | relative_url }}"><span>{{ ui.previous }} {{ before_post.part }}</span>{{ before_post.lesson_title | default: before_post.title | escape }}</a>{% endif %}
           {% if after_post %}<a href="{{ after_post.url | relative_url }}"><span>{{ ui.next }} {{ after_post.part }}</span>{{ after_post.lesson_title | default: after_post.title | escape }} →</a>{% endif %}
         </nav>
-        <footer class="lesson-footer"><a href="{{ home_path | relative_url }}">Meep Examples</a> · {{ ui.footer }} · {% include rights-link.html %}</footer>
+        <footer class="lesson-footer"><a href="{{ home_path | relative_url }}">Meep Examples</a> · {{ ui.footer }} · <a href="https://materialagenteer.tistory.com/category/Open-Source%20Simulations">{% if lang == 'en' %}Tutorial Blog{% else %}튜토리얼 블로그{% endif %}</a> · {% include rights-link.html %}</footer>
       </main>
     </div>
     <dialog class="lesson-lightbox" aria-labelledby="lightbox-title">

@@ -1,6 +1,6 @@
 # meep-examples
 
-Meep (FDTD) 공식 예제 해설 시리즈 — 입문자용. 사이트: https://jin-castle.github.io/meep-examples/
+Meep (FDTD) 공식 예제 해설 시리즈 — 입문자용. 사이트: https://jin-castle.github.io/meep-examples/ · 영문 블로그 시리즈 (25편): https://materialagenteer.tistory.com/category/Open-Source%20Simulations
 
 A beginner-friendly walkthrough of the official [Meep](https://meep.readthedocs.io/) examples, ordered like a 10-week applied-electromagnetics course (post number = week − 1; weeks 2–10 → posts 01–09), followed by season 2 (posts 10–16: the journey of a point source, from a mirror to light extraction and the far field).
 Full Korean and English editions, with shared scientific results and English code comments. Published numerical results retain their execution records; new lessons can reuse those saved runs with explicit source hashes. The current catalog has 24 numbered examples and two topic pages. Numbers reserved by earlier posts are retained.
@@ -43,6 +43,38 @@ Full Korean and English editions, with shared scientific results and English cod
 - Absorption branch: 03 / 20 → **25 absorbed power**, with volume and boundary measurements kept separate.
 
 17/18/19/20/21/25/26/27 use the same seven-step bilingual lesson structure, four illustration variants and pauseable, reduced-motion-aware intro loops. Their intros are explicitly labelled analytic concept animations; saved Meep plots and JSON/NPZ files remain separate.
+
+## English Tutorial Blog Series (Track 1–5 · 25 Tutorials)
+
+Step-by-step English walkthroughs with top time-domain wave animations (GIFs), simulation layout schematics, standalone Meep 1.33.0 Python scripts, and verified benchmark charts are published on [Material Agenteer — Open-Source Simulations](https://materialagenteer.tistory.com/category/Open-Source%20Simulations):
+
+| Track & Part | English Tutorial (Material Agenteer Blog) | Repo Lesson & Script |
+|---|---|---|
+| **Track 1 · 01** | [Silicon Waveguide FDTD in Meep: A First Python Simulation](https://materialagenteer.tistory.com/entry/Silicon-Waveguide-FDTD-in-Meep-A-First-Python-Simulation) | `#04` · `code/straight_waveguide.py` |
+| **Track 1 · 02** | [Simulate a 90° Silicon Waveguide Bend in Meep FDTD](https://materialagenteer.tistory.com/entry/Simulate-a-90%C2%B0-Silicon-Waveguide-Bend-in-Meep-FDTD) | `#05` · `code/bend90.py` |
+| **Track 1 · 03** | [Mode Decomposition vs. Flux in Meep: Where Did the Power Go?](https://materialagenteer.tistory.com/entry/Mode-Decomposition-vs-Flux-in-Meep-Where-Did-the-Power-Go) | `#27` · `code/mode_decomposition.py` |
+| **Track 1 · 04** | [Simulate a Ring Resonator in Meep: Resonance, Q, and FSR](https://materialagenteer.tistory.com/entry/Simulate-a-Ring-Resonator-in-Meep-Resonance-Q-and-FSR) | `#12` · `code/ring_resonator.py` |
+| **Track 1 · 05** | [Photonic Crystal Cavity in Meep: How to Measure a High Q](https://materialagenteer.tistory.com/entry/Photonic-Crystal-Cavity-in-Meep-How-to-Measure-a-High-Q) | `#26` · `code/photonic_crystal_cavity.py` |
+| **Track 1 · 06** | [Optical Force Between Parallel Waveguides in Meep: When Light Pulls or Pushes](https://materialagenteer.tistory.com/entry/Optical-Force-Between-Parallel-Waveguides-in-Meep-When-Light-Pulls-or-Pushes) | `#28` · `code/parallel_waveguide_force.py` |
+| **Track 2 · 01** | [Point and Line Sources in Meep FDTD: Where Does the Light Go?](https://materialagenteer.tistory.com/entry/Point-and-Line-Sources-in-Meep-FDTD-Where-Does-the-Light-Go) | `#01` · `code/point_line_source.py` |
+| **Track 2 · 02** | [PML in Meep FDTD: How to Spot Boundary Reflections](https://materialagenteer.tistory.com/entry/PML-in-Meep-FDTD-How-to-Spot-Boundary-Reflections) | `#02` · `code/boundary_pml.py` |
+| **Track 2 · 03** | [Reflection and Scattering in Meep: The Two-Run Method](https://materialagenteer.tistory.com/entry/Reflection-and-Scattering-in-Meep-The-Two-Run-Method) | `#03` · `code/reference_subtraction.py` |
+| **Track 2 · 04** | [Brewster Angle in Meep FDTD: Check It with Fresnel Reflection](https://materialagenteer.tistory.com/entry/Brewster-Angle-in-Meep-FDTD-Check-It-with-Fresnel-Reflection) | `#18` · `code/angular_reflectance.py` |
+| **Track 2 · 05** | [Material Dispersion in Meep: From Refractive Index to Reflectance](https://materialagenteer.tistory.com/entry/Material-Dispersion-in-Meep-From-Refractive-Index-to-Reflectance) | `#20` · `code/dispersive_quartz.py` |
+| **Track 2 · 06** | [How to Measure Absorbed Power in Meep FDTD](https://materialagenteer.tistory.com/entry/How-to-Measure-Absorbed-Power-in-Meep-FDTD) | `#25` · `code/absorbed_power.py` |
+| **Track 2 · 07** | [Launch an Oblique Plane Wave in Meep: Check Its Angle](https://materialagenteer.tistory.com/entry/Launch-an-Oblique-Plane-Wave-in-Meep-Check-Its-Angle) | `#17` · `code/oblique_plane_wave.py` |
+| **Track 2 · 08** | [Gaussian Beams in Meep: Refraction at the Critical Angle](https://materialagenteer.tistory.com/entry/Gaussian-Beams-in-Meep-Refraction-at-the-Critical-Angle) | `#19` · `code/gaussian_beam.py` |
+| **Track 2 · 09** | [Beam Lab in Meep: Compare Gaussian, Vortex and Airy Beams](https://materialagenteer.tistory.com/entry/Beam-Lab-in-Meep-Compare-Gaussian-Vortex-and-Airy-Beams) | `Beam Lab` · `code/beam_lab/run.py` |
+| **Track 3 · 01** | [Binary Grating FDTD in Meep: Diffraction Orders and Duty Cycle](https://materialagenteer.tistory.com/entry/Binary-Grating-FDTD-in-Meep-Diffraction-Orders-and-Duty-Cycle) | `#06` · `code/binary_grating.py` |
+| **Track 3 · 02** | [Near-to-Far Field in Meep: Find a Focus Outside the FDTD Cell](https://materialagenteer.tistory.com/entry/Near-to-Far-Field-in-Meep-Find-a-Focus-Outside-the-FDTD-Cell) | `#16` · `code/zone_plate_near2far.py` |
+| **Track 3 · 03** | [Build a Meta-Atom Phase Library in Meep](https://materialagenteer.tistory.com/entry/Build-a-Meta-Atom-Phase-Library-in-Meep) | `#07` · `code/meta_atom.py` |
+| **Track 3 · 04** | [Polarization Grating in Meep FDTD: Switch the Diffraction Direction](https://materialagenteer.tistory.com/entry/Polarization-Grating-in-Meep-FDTD-Switch-the-Diffraction-Direction) | `#21` · `code/polarization_grating.py` |
+| **Track 4 · 01** | [Inverse Design a 90° Waveguide Bend in Meep](https://materialagenteer.tistory.com/entry/Inverse-Design-a-90%C2%B0-Waveguide-Bend-in-Meep) | `#09` · `code/bend_inverse.py` |
+| **Track 4 · 02** | [Inverse Design a Metagrating in Meep: Target One Diffraction Order](https://materialagenteer.tistory.com/entry/Inverse-Design-a-Metagrating-in-Meep-Target-One-Diffraction-Order) | `#08` · `code/metagrating_inverse.py` |
+| **Track 5 · 01** | [Dipole Radiation Patterns in Meep: From Angle Sweeps to Near-to-Far Fields](https://materialagenteer.tistory.com/entry/Dipole-Radiation-Patterns-in-Meep-From-Angle-Sweeps-to-Near-to-Far-Fields) | `#10` · `code/dipole_pattern_3d.py` |
+| **Track 5 · 02** | [LDOS and the Purcell Factor in Meep: How a Cavity Changes Emission](https://materialagenteer.tistory.com/entry/LDOS-and-the-Purcell-Factor-in-Meep-How-a-Cavity-Changes-Emission) | `#11` · `code/cavity_ldos.py` |
+| **Track 5 · 03** | [Cylindrical Coordinates in Meep: Model On-Axis and Off-Axis Dipoles](https://materialagenteer.tistory.com/entry/Cylindrical-Coordinates-in-Meep-Model-On-Axis-and-Off-Axis-Dipoles) | `#13` · `code/cylindrical_dipole.py` |
+| **Track 5 · 04** | [Light Extraction Efficiency in Meep: How Much Dipole Power Reaches Air?](https://materialagenteer.tistory.com/entry/Light-Extraction-Efficiency-in-Meep-How-Much-Dipole-Power-Reaches-Air) | `#14` · `code/extraction_efficiency.py` |
 
 ## Beam Lab
 
