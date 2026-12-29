@@ -1,170 +1,141 @@
 ---
 layout: lesson
 permalink: /en/soi-sbend-gds/
-lesson_title: "How do you simulate a silicon S-bend directly from its GDSII layout?"
-lesson_summary: "Draw a 220 nm silicon S-bend (.gds) in gdsfactory, import its polygons with gdstk into Meep (2D and 3D) and 3D GPU fdtdx, and measure how long the bend must be so light turns smoothly without leaking."
+lesson_title: "How long does a 220 nm SOI silicon S-bend need to be?"
+lesson_summary: "See why every silicon photonics chip uses S-bends, how gdsfactory turns geometric parameters into a .gds chip mask, how to specify the simulation cleanly to an AI agent, and how changing bend length L controls 3D guided transmission."
 lesson_goals:
-  - "Export a .gds file containing the silicon waveguide, source plane, and port monitors in gdsfactory, then load its polygons into Meep's mp.Prism."
-  - "Compare guided transmission (%) and loss (dB) across bend lengths L = 2–12 µm in a fast 2D slab model and full 3D simulations."
-  - "Avoid three common GDSII import mistakes: stopping waveguides before PML, reading KLayout's empty $$$CONTEXT_INFO$$$ cell, and coarse stair-step grids."
-lesson_prerequisites: "Chapter 04: guided modes & EigenModeSource · Chapter 05: waveguide bend loss · Chapter 27: mode decomposition"
+  - "Explain where 220 nm SOI S-bends are used on a photonic chip and why bend length L trades footprint against radiation loss."
+  - "Understand how gdsfactory generates a .gds mask from design parameters and what boundary conditions an AI agent prompt must include."
+  - "Read the 3D 1500–1600 nm transmission results across L = 2–12 µm to pick a compact, foundry-safe S-bend length."
+lesson_prerequisites: "Chapter 04: guided waveguide modes · Chapter 05: 90° waveguide bend loss"
 date: 2026-12-29
-title: "Meep Example 29 · Silicon S-Bend from a GDSII Layout — gdsfactory to Meep 2D/3D and fdtdx"
-title_en: "Meep Example 29 · Silicon S-Bend from a GDSII Layout — gdsfactory to Meep 2D/3D and fdtdx"
+title: "Meep Example 29 · 220 nm SOI S-Bend with gdsfactory — Why It Matters, Design Parameters, and 3D Results"
+title_en: "Meep Example 29 · 220 nm SOI S-Bend with gdsfactory — Why It Matters, Design Parameters, and 3D Results"
 lang: en
 translation_key: soi-sbend-gds
 series: meep-examples
 part: 29
 level: intermediate
-runtime: "2D 6-length sweep ~20 s · 3D single length ~45 s (Meep 1.33.0)"
+runtime: "3D 220 nm SOI single length ~3 min (Meep 1.33.0)"
 meep_version: "1.33.0"
 official_example: "https://meep.readthedocs.io/en/latest/Python_Tutorials/GDS_Import/"
-tags: [meep, fdtd, silicon-photonics, gdsii, gdsfactory, gdstk, fdtdx, sbend]
+tags: [meep, fdtd, silicon-photonics, gdsii, gdsfactory, sbend]
 image: /assets/meep/29/02_sparam_benchmark.en.png
-excerpt: "Draw a 220 nm silicon S-bend (soi_sbend.gds) in gdsfactory, load its polygons directly into Meep 2D/3D and 3D fdtdx, and check bend loss alongside PML lead extension rules."
+excerpt: "Design a 220 nm SOI silicon S-bend in gdsfactory (.gds), load the mask polygons directly into 3D Meep FDTD, and see how horizontal length L controls bend radius and 1500–1600 nm guided transmission."
 ---
-<h2 id="observe">1. Observe · How long does a silicon S-bend need to be?</h2>
+<h2 id="observe">1. Observe · Why every silicon photonics chip uses S-bends</h2>
 
-An S-bend shifts a waveguide sideways on a chip to connect two ports at different heights. When designing a real silicon photonics chip, that shape is stored in a **GDSII mask file (`.gds`)** for fabrication. Loading the `.gds` polygons directly into FDTD lets you verify the exact shape that will be etched on the wafer.
+On a silicon photonics chip, waveguides route infrared laser light the way copper traces route electricity. Most commercial foundries fabricate chips on a **220 nm silicon-on-insulator (SOI)** wafer: a `500 nm`-wide, `220 nm`-thick silicon wire (`n = 3.48`) encased in `SiO2` glass (`n = 1.44`) to carry `1550 nm` telecom light.
 
-The plots below load `.gds` S-bends (`500 nm` wide, `220 nm` thick silicon core shifting upward by `2.0 µm` inside `SiO2`) into **Meep** (fast 2D model and full 3D) and 3D GPU **`fdtdx`** at `1550 nm`.
+Whenever two components sit at different vertical positions on a chip, an **S-bend** shifts the waveguide sideways smoothly without sharp corners:
+- Bringing two waveguides within `100–200 nm` inside a **directional coupler** and separating them afterward,
+- Splitting one input into the two arms of a **Mach–Zehnder modulator**,
+- Fanning tightly packed on-chip waveguides out to **`127 µm`-pitch optical fiber arrays**.
+
+The key design trade-off is **horizontal length `L`**: make `L` too short and light leaks out at the sharp turns; make `L` too long and hundreds of bends waste chip area.
 
 <figure class="lesson-figure">
-<a href="{{ '/assets/meep/29/02_sparam_benchmark.en.png' | relative_url }}" data-lightbox><img src="{{ '/assets/meep/29/02_sparam_benchmark.en.png' | relative_url }}" alt="1550 nm S-bend insertion loss versus length L from 2 to 12 um across 2D Meep, 3D Meep, and 3D fdtdx, alongside C-band return loss for PML-extended versus cut-off GDS waveguides" loading="eager"></a>
-<figcaption>Results computed directly from imported .gds polygons (Meep 1.33.0 and fdtdx 0.6.2). (a) Once horizontal length L reaches 6 µm or more (minimum bend radius ≥ 3.5 µm), loss drops below 0.011 dB (over 99.75% transmission). (b) Stopping the waveguide before PML reflects ~8% of the light from the cut end, dropping return loss to 11 dB.</figcaption>
+<a href="{{ '/assets/meep/29/02_sparam_benchmark.en.png' | relative_url }}" data-lightbox><img src="{{ '/assets/meep/29/02_sparam_benchmark.en.png' | relative_url }}" alt="3D 220 nm SOI S-bend guided mode transmission (%) versus horizontal length L from 2 to 12 um at 1550 nm, alongside broadband 1500 to 1600 nm transmission spectra" loading="eager"></a>
+<figcaption>3D 220 nm SOI results simulated directly from gdsfactory .gds polygons (Meep 1.33.0, Δy = 2.0 µm offset). (a) Once L reaches 6 µm or more, the bend clears the 3.5 µm foundry minimum-radius rule and transmits over 99.8%. (b) At L = 8 µm, guided transmission stays flat above 99.9% across the entire 1500–1600 nm telecom band.</figcaption>
 </figure>
 
-When the transition is squeezed into `L = 2.0 µm` (minimum bend radius `0.65 µm`), the turn is too sharp and about `29%` of the guided power leaks into the glass cladding (**71.3%** transmission, or **1.47 dB** loss in 3D Meep). Stretching the bend to **`L = 8.0 µm`** (minimum radius `6.67 µm`) delivers **99.97%** (**0.0012 dB** loss in 3D Meep) into the fundamental mode of the output waveguide.
+Across a `2.0 µm` sideways shift, a short `L = 2.0 µm` bend curves as tightly as `0.65 µm` in radius and loses `28.7%` of the light into the glass (**71.3%** guided). Stretching the length to **`L = 8.0 µm`** widens the tightest radius to `6.67 µm` and delivers **99.97% (0.0012 dB loss)** cleanly into the output waveguide.
 
-<h2 id="predict">2. Predict · How does a 2D effective-index run differ at tight bends?</h2>
+<h2 id="predict">2. Predict · If L = 4 µm already transmits 99.1%, why pick L = 6–8 µm?</h2>
 
 <fieldset class="prediction">
-<legend>If we flatten the 220 nm thickness into a 2D effective index, how will its loss at a tight bend (L = 2 µm) compare with full 3D?</legend>
-<label><input type="radio" name="soi-sbend-gds-prediction" value="overestimate"> The 2D model uses a lower core index (2.8514 instead of 3.48), holding light less tightly around sharp corners and predicting higher loss than 3D.</label>
-<label><input type="radio" name="soi-sbend-gds-prediction" value="identical"> Because the vertical slab index is matched, 2D and 3D predict nearly identical loss even at sub-micron bend radii.</label>
+<legend>At L = 4 µm, 3D guided transmission is already 99.1%. Why do chip designers still lengthen a 2 µm-offset S-bend to 6–8 µm before tape-out?</legend>
+<label><input type="radio" name="soi-sbend-gds-prediction" value="drc"> At L = 4 µm, the tightest part of the S-curve has a 2.09 µm radius, which violates typical foundry minimum bend-radius rules (3.5–5 µm).</label>
+<label><input type="radio" name="soi-sbend-gds-prediction" value="absorption"> Silicon absorbs 1550 nm light whenever L is shorter than 5 µm.</label>
 </fieldset>
 
-The first choice is right. A `220 nm` silicon sheet in `SiO2` has a vertical `TE0` slab effective index of `2.8514`. Using `2.8514` instead of `3.48` reduces the index step against the side `SiO2` cladding (`1.44`), so light leaks out more easily around a sharp `L = 2 µm` curve (`60.1%` transmission in 2D vs. `71.3%` in 3D). Once the curve becomes gentle (`L ≥ 6 µm`), both 2D and 3D agree above `99.75%`, making 2D useful for quick sweeps before a final 3D check.
+The first answer is right. Silicon is transparent at `1550 nm`, so loss here comes from radiation at tight curves rather than material absorption. Foundries enforce a **minimum bend-radius design rule (DRC, here `R_min ≥ 3.5 µm`)** for reliable etching and low polarization crosstalk. For a `2.0 µm` offset, `R_min` crosses `3.5 µm` at `L ≈ 5.2 µm`, making `L = 6–8 µm` the safe design window.
 
-<h2 id="understand">3. Understand · Storing the waveguide and monitors in one .gds file</h2>
+<h2 id="understand">3. Understand · What gdsfactory does and which parameters you control</h2>
 
 {% include chapter-illustration.html %}
 
-To keep layout and FDTD coordinates aligned, [`soi_sbend.gds`]({{ '/assets/gds/soi_sbend.gds' | relative_url }}) places the silicon core, source plane, and port monitors on dedicated GDSII layer numbers:
+### What is `gdsfactory`?
 
-| GDS layer | Role | Size (`L = 8.0 µm` cell) | How FDTD uses it |
-|---|---|---|---|
-| `(1, 0)` | Silicon waveguide core | Width `0.50 µm`, thickness `0.22 µm`, `x = −7.6 → +7.6 µm` | Extruded via `mp.Prism` (extends all the way through PML) |
-| `(10, 0)` | Simulation cell outline | `14.0 × 7.0 µm²` (with `1.0 µm` PML inside the walls) | Sets `cell_size` |
-| `(15, 0)` | Input mode source | `x = −5.55 µm`, span `2.5 µm` | Launches the fundamental `TE0` mode toward `+x` |
-| `(11, 0)` | Port 1 (input & reflection) | `x = −5.05 µm`, span `2.5 µm` | Records straight-reference input power and backward reflection |
-| `(12, 0)` | Port 2 (output transmission) | `x = +5.25 µm`, span `2.5 µm` | Measures forward fundamental `TE0` mode power |
+Chip foundries do not etch Python formulas; they fabricate chips from **GDSII (`.gds`)** polygon mask files. **`gdsfactory`** is an open-source Python layout tool for photonics that generates foundry-ready `.gds` masks from a handful of geometric parameters (`length L`, `offset Δy`, `width w`), automatically computing the minimum bend radius and checking design rules.
 
-Photonic datasheets report guided transmission $T = |S_{21}|^2$ and reflection $R = |S_{11}|^2$ in decibels:
-
-$$
-\text{Insertion loss (dB)} = -10\log_{10} T, \qquad
-\text{Return loss (dB)} = -10\log_{10} R.
-$$
-
-- **Insertion loss:** smaller is better (`0 dB` means `100%` gets through; `1.47 dB` means `71.3%` gets through).
-- **Return loss:** larger is better (`40 dB` means only `0.01%` reflects back; `11 dB` means `8%` reflects back).
+Loading the `gdsfactory`-generated `.gds` file directly into 3D Meep FDTD ensures your simulation tests the exact polygon shape that will be etched on the wafer.
 
 <figure class="lesson-figure">
-<a href="{{ '/assets/meep/29/01_gds_layout_dft.en.png' | relative_url }}" data-lightbox><img src="{{ '/assets/meep/29/01_gds_layout_dft.en.png' | relative_url }}" alt="Top view of soi_sbend.gds layers, 500 by 220 nm silicon-in-SiO2 cross-section, and steady-state 1550 nm 3D Re(Ey) fields at L = 2 um and L = 8 um" loading="lazy"></a>
-<figcaption>(a) Top view of soi_sbend.gds with silicon leads extending through the hatched 1.0 µm PML. (b) 500 × 220 nm silicon core inside SiO2. (c, d) Continuous-wave 1550 nm electric field Re(Ey) on the z = 0 mid-plane of the 3D run.</figcaption>
+<a href="{{ '/assets/meep/29/01_gds_layout_dft.en.png' | relative_url }}" data-lightbox><img src="{{ '/assets/meep/29/01_gds_layout_dft.en.png' | relative_url }}" alt="Top view of soi_sbend.gds showing parameters L and dy with PML border, 500 by 220 nm SOI cross-section, and 3D 1550 nm Re(Ey) fields at L = 2 um and L = 8 um" loading="lazy"></a>
+<figcaption>(a) Top view of soi_sbend.gds showing tunable parameters L and Δy, with straight ends extending past the hatched 1.0 µm PML border. (b) Standard 500 × 220 nm SOI cross-section. (c, d) 3D z = 0 electric field Re(Ey) at 1550 nm.</figcaption>
 </figure>
 
-<h2 id="run">4. Run · Execute in Colab or locally in Python</h2>
+### Design parameters in this study
 
-- **Files & Colab GPU notebook:** [GDSII layout (`soi_sbend.gds`)]({{ '/assets/gds/soi_sbend.gds' | relative_url }}) · [Meep 2D/3D script (`soi_sbend_gds.py`)]({{ '/code/soi_sbend_gds.py' | relative_url }}) · [3D `fdtdx` script (`soi_sbend_fdtdx.py`)]({{ '/code/soi_sbend_fdtdx.py' | relative_url }}) · [Colab notebook (`.ipynb`)]({{ '/notebooks/Track6_01_SOI_SBend_GDS_FDTDX.ipynb' | relative_url }}) · [Open in Google Colab ↗](https://colab.research.google.com/github/jin-castle/meep-examples/blob/main/notebooks/Track6_01_SOI_SBend_GDS_FDTDX.ipynb) · [Saved results (`result.json`)]({{ '/assets/meep/29/result.json' | relative_url }})
+| Parameter | Symbol | Values tested | What increasing it does |
+|---|---|---|---|
+| **Horizontal bend length** | `L` | **`2, 3, 4, 6, 8, 12 µm` sweep** | Makes the curve gentler (`R_min` grows), cutting radiation loss at the cost of length. |
+| **Sideways offset** | `Δy` | `2.0 µm` fixed | A larger offset at fixed `L` sharpens the curve and requires a longer `L`. |
+| **Silicon core width × thickness** | `w × t` | `500 × 220 nm` in `SiO2` | Standard single-mode `220 nm` SOI cross-section for `1550 nm` `TE0` light. |
+| **Minimum bend-radius rule** | `R_min` | `≥ 3.5 µm` foundry threshold | Computed automatically along the S-curve by `gdsfactory`. |
 
-Run the full `.gds` generation, Meep 2D/3D sweeps, and 3D `fdtdx` check from the repository root:
+<h2 id="run">4. Run · How to prompt an AI agent for this simulation</h2>
 
-```bash
-# 1. Export .gds files and run Meep 1.33.0 layout check, 2D sweep, and 3D SOI verification
-python code/soi_sbend_gds.py --mode all
+In an AI-assisted workflow, you do not need to write boilerplate polygon-extrusion code by hand—you need to give your AI coding agent (Claude Code, Codex, Antigravity, Cursor) an unambiguous physical specification so it does not fall into boundary or measurement traps:
 
-# 2. Cross-check the same .gds files in 3D JAX fdtdx 0.6.2
-python code/soi_sbend_fdtdx.py --spacing-nm 40 --lengths 2.0 4.0 8.0
+```text
+Design a 220 nm SOI S-bend in gdsfactory (bend_s), export each layout to a .gds file, and import
+those exact .gds polygons into 3D Meep FDTD to sweep horizontal length L = [2, 3, 4, 6, 8, 12] um.
+
+- Waveguide stack: 500 nm wide x 220 nm thick silicon core (n = 3.48) buried in SiO2 glass (n = 1.44)
+- S-bend geometry: fixed sideways offset dy = 2.0 um; record minimum bend radius R_min and 3.5 um DRC pass/fail
+- Source & band: fundamental TE0 EigenModeSource across 1500-1600 nm (center 1550 nm)
+- Two required simulation rules:
+  1. Skip KLayout's empty $$$CONTEXT_INFO$$$ metadata cell when reading .gds polygons, and extend
+     straight input/output waveguide leads completely through the 1.0 um PML absorbing border.
+  2. Normalize against a straight reference waveguide of the same width and report guided TE0 mode
+     transmission (get_eigenmode_coefficients) rather than raw total output flux.
 ```
 
-Reading layer `(1, 0)` polygons from `.gds` into Meep's `mp.Prism` with `gdstk`:
+### Why those last two rules in the prompt are essential
 
-```python
-import gdstk
-import meep as mp
+1. **Extending waveguides through PML:** If an AI agent stops the `.gds` silicon strip at the component ports before PML, that flat silicon-to-glass end face reflects **~11% of the light** (`9.6 dB` return loss) and drops apparent transmission to `~92%`.
+2. **Measuring guided `TE0` mode power instead of raw flux:** Behind a short bend (`L = 2 µm`), leaked light flying through the glass cladding still crosses a nearby output monitor—making raw flux look `15–20%` higher than the light actually captured in the output waveguide.
 
-def load_gds_layers(gds_path):
-    lib = gdstk.read_gds(str(gds_path))
-    # Skip KLayout's empty $$$CONTEXT_INFO$$$ metadata cell stored by gdsfactory 9.
-    top = [c for c in lib.top_level() if not c.name.startswith("$$$")][0].copy()
-    top.flatten()
-    by_layer = {}
-    for poly in top.polygons:
-        by_layer.setdefault((poly.layer, poly.datatype), []).append(poly.points)
-    return by_layer
+<h2 id="interpret">5. Interpret · What happens as you change length L?</h2>
 
-layers = load_gds_layers("assets/gds/soi_sbend.gds")
-geometry = [
-    mp.Prism(
-        vertices=[mp.Vector3(float(x), float(y), 0.0) for x, y in pts],
-        height=0.22,                  # 220 nm silicon thickness (use mp.inf and index=2.8514 in 2D)
-        axis=mp.Vector3(0, 0, 1),
-        center=mp.Vector3(0, 0, 0),   # vertical center z = 0
-        material=mp.Medium(index=3.48),
-    )
-    for pts in layers[(1, 0)]
-]
-```
+3D 220 nm SOI results (`500 × 220 nm` silicon in `SiO2`) across all six S-bend lengths (`Loss in dB = −10 log10 T`, where `0 dB` means `100%` transmission):
 
-<h2 id="interpret">5. Interpret · Transmission across lengths and three common mistakes</h2>
-
-All three simulations below read the same `.gds` polygons at `1550 nm` (`Δy = 2.0 µm`, `500 × 220 nm` silicon core):
-
-| Length `L` (`µm`) | Min radius (`µm`) | Radius `≥ 3.5 µm`? | Meep 2D (fast) | Meep 3D SOI | `fdtdx` 3D (`40 nm` grid) |
+| Length `L` (`µm`) | Min bend radius `R_min` (`µm`) | Foundry rule (`≥ 3.5 µm`) | `1550 nm` Guided transmission | Insertion loss (dB) | `1500–1600 nm` C-band range |
 |---|---|---|---|---|---|
-| `2.0` | `0.65` | No | `60.1%` (`2.21 dB`) | **`71.3%`** (`1.47 dB`) | **`68.5%`** (`1.65 dB`) |
-| `3.0` | `1.31` | No | `88.1%` (`0.55 dB`) | — | — |
-| `4.0` | `2.09` | No | `98.1%` (`0.081 dB`) | **`99.1%`** (`0.038 dB`) | `96.7%` (`0.144 dB`) |
-| `6.0` | `4.06` | **Yes** | `99.75%` (`0.011 dB`) | — | — |
-| **`8.0` (`soi_sbend.gds`)** | **`6.67`** | **Yes (default)** | **`99.86%`** (`0.006 dB`) | **`99.97%`** (`0.0012 dB`) | `96.81%` (`0.141 dB`) |
-| `12.0` | `13.98` | **Yes** | `99.98%` (`0.001 dB`) | — | — |
+| `2.0` | `0.65` | Fail | **`71.30%`** | `1.47 dB` | `69.9% – 72.7%` |
+| `3.0` | `1.31` | Fail | **`93.85%`** | `0.28 dB` | `92.6% – 94.5%` |
+| `4.0` | `2.09` | Fail | **`99.14%`** | `0.038 dB` | `99.0% – 99.3%` |
+| `6.0` | `4.06` | **Pass** | **`99.82%`** | `0.008 dB` | `99.8% – 99.9%` |
+| **`8.0` (`soi_sbend.gds`)** | **`6.67`** | **Pass (Recommended)** | **`99.97%`** | **`0.0012 dB`** | **`99.9% – 100.0%`** |
+| `12.0` | `13.98` | **Pass** | **`99.84%`** | `0.007 dB` | `99.8% – 100.0%` |
 
-### Three points to read from the numbers
+### Three practical takeaways
 
-1. **Why mode transmission (`60.1%`) is lower than total flux (`84.9%`) at `L = 2.0 µm`:** Light that escapes a tight bend into the glass still crosses the nearby `2.5 µm`-wide output monitor. A plain flux monitor counts that stray cladding light, whereas `get_eigenmode_coefficients` counts only light guided inside the output waveguide core.
-2. **Why Meep 3D (`99.97%`) and `fdtdx` 3D (`96.81%`) differ slightly at `L = 8.0 µm`:** Both use ~`40 nm` grid cells and agree well where real bend radiation dominates (`71.3%` vs. `68.5%` at `L = 2.0 µm`). At `L = 8.0 µm`, radiation loss is nearly zero, so grid boundary handling becomes visible: Meep smooths curved walls inside each grid cell (`0.0012 dB`), whereas `fdtdx` fills `40 nm` cells as solid stair-steps along the sloped bend (`0.14 dB` scatter across 50 sideways grid steps). Use a finer `20 nm` grid on a GPU when checking losses below `0.02 dB` without subpixel smoothing.
-3. **Common mistakes when importing `.gds` files into FDTD:**
+1. **`L = 2–3 µm` (Too sharp):** Bend radii below `1.3 µm` cannot hold the `1550 nm` mode inside the silicon wire (`28.7%` radiates into the glass at `L = 2 µm`).
+2. **`L = 4 µm` (Low loss, but fails foundry DRC):** Optical transmission reaches `99.1%`, yet its `2.09 µm` tightest radius still fails a `3.5 µm` foundry design rule.
+3. **`L = 6–8 µm` (Sweet spot for chip layout):** Clears the `3.5 µm` foundry rule and delivers **`> 99.8%` (`< 0.01 dB` loss, `< 0.01%` back-reflection)** across the full `1500–1600 nm` telecom C-band. Stretching further to `12 µm` adds `50%` more length for no meaningful gain, so **`L = 8.0 µm`** (`soi_sbend.gds`) is a clean default.
 
-| Mistake | What goes wrong | Fix |
-|---|---|---|
-| **Stopping the waveguide at the `.gds` port pins** (Figure 1b, orange curve) | Ending the silicon strip before PML creates a flat silicon-to-glass end face that reflects `~8%` of the light (`11 dB` return loss instead of `37–60 dB`) and causes standing-wave ripples. | Extend straight input and output waveguide leads all the way through the outer PML boundary. |
-| **Reading `lib.top_level()[0]` blindly** | `gdsfactory 9` and KLayout add a top-level metadata cell named `$$$CONTEXT_INFO$$$` with zero polygons, leaving an empty simulation box. | Skip cell names starting with `"$$$"` and call `top.flatten()` first. |
-| **Scalar permeability error in `fdtdx 0.6.2`** | Newer `tidy3d` mode solvers reject a single scalar `inv_permeabilities = 1.0` with a shape `ValueError`. | Broadcast it to match the permittivity array shape (included in our script and Colab notebook). |
+<h2 id="check">6. Check · Quick review questions</h2>
 
-<h2 id="check">6. Check · Test your reading of the results</h2>
+<details markdown="1"><summary>1. If sideways offset Δy doubles from 2 µm to 4 µm, how must length L change to keep the same bend radius?</summary>
 
-<details markdown="1"><summary>1. If total output flux is 85% behind a short bend, does 85% of the light continue in the output waveguide?</summary>
-
-No. At `L = 2 µm`, total flux across the `2.5 µm` output monitor is `84.9%`, while fundamental mode transmission is `60.1%` (2D). The difference is leaked cladding light crossing the monitor plane on its way out.
+Length `L` must increase. Because an S-bend's minimum radius scales roughly as $R_{\min} \propto L^2 / \Delta y$, doubling $\Delta y$ requires multiplying $L$ by about $\sqrt{2} \approx 1.41$ to maintain the same minimum bend radius.
 
 </details>
 
-<details markdown="1"><summary>2. Why did the cut-off waveguide curve dip slightly below 0 dB loss at some wavelengths?</summary>
+<details markdown="1"><summary>2. Why must you instruct an AI agent to extend .gds waveguides all the way through the PML border?</summary>
 
-A passive silicon waveguide never amplifies light. Reflections between the two cut waveguide ends form standing waves that shift the input phase relative to the straight reference run. Extending the waveguide leads through PML removes those end reflections completely.
-
-</details>
-
-<details markdown="1"><summary>3. If a foundry requires a minimum bend radius of 3.5 µm, what length L is safe for a 2.0 µm offset?</summary>
-
-Lengths up to `4 µm` bend tighter than `3.5 µm`. Starting at `L = 6 µm` (minimum radius `4.06 µm`, `99.75%` transmission), the S-bend clears the `3.5 µm` rule, and `L = 8 µm` (`6.67 µm` radius, `99.97%` in 3D) gives comfortable fabrication margin.
+If the silicon polygon stops inside the simulation box before entering PML, that flat silicon-to-glass end face acts like a window and reflects `~11%` of the light back toward the input.
 
 </details>
 
-<h2 id="reference">7. References and next steps</h2>
+<h2 id="reference">7. Downloads · .gds layout, Python scripts, and Colab notebook</h2>
 
-- **Related lessons:** [04 · Straight waveguide & guided modes]({{ '/en/straight-waveguide/' | relative_url }}) · [05 · 90° waveguide bend & radius trade-off]({{ '/en/waveguide-bend-90/' | relative_url }}) · [27 · Mode decomposition & flux diagnostics]({{ '/en/mode-decomposition/' | relative_url }})
-- **Documentation & tools:** [Meep · GDSII Import tutorial](https://meep.readthedocs.io/en/latest/Python_Tutorials/GDS_Import/) · [Meep · `coupler.py` example](https://github.com/NanoComp/meep/blob/master/python/examples/coupler.py) · [gdsfactory documentation](https://gdsfactory.github.io/gdsfactory/) · [gdstk repository](https://github.com/heitzmann/gdstk) · [fdtdx repository](https://github.com/ymahlau/fdtdx)
-- **Lesson files:** [`assets/gds/soi_sbend.gds`]({{ '/assets/gds/soi_sbend.gds' | relative_url }}) · [`code/soi_sbend_gds.py`]({{ '/code/soi_sbend_gds.py' | relative_url }}) · [`code/soi_sbend_fdtdx.py`]({{ '/code/soi_sbend_fdtdx.py' | relative_url }}) · [`notebooks/Track6_01_SOI_SBend_GDS_FDTDX.ipynb`]({{ '/notebooks/Track6_01_SOI_SBend_GDS_FDTDX.ipynb' | relative_url }}) · [`assets/meep/29/result.json`]({{ '/assets/meep/29/result.json' | relative_url }})
+Download the generated `.gds` mask file, standalone scripts, or open the interactive GPU notebook directly:
+
+- **Foundry-clean GDSII layout (`L = 8.0 µm, Δy = 2.0 µm`):** [`assets/gds/soi_sbend.gds`]({{ '/assets/gds/soi_sbend.gds' | relative_url }})
+- **Google Colab GPU notebook (T4 / A100):** [Open in Google Colab ↗](https://colab.research.google.com/github/jin-castle/meep-examples/blob/main/notebooks/Track6_01_SOI_SBend_GDS_FDTDX.ipynb) · [Download `Track6_01_SOI_SBend_GDS_FDTDX.ipynb`]({{ '/notebooks/Track6_01_SOI_SBend_GDS_FDTDX.ipynb' | relative_url }})
+- **Standalone Python scripts & saved JSON:** [`code/soi_sbend_gds.py` (Meep)]({{ '/code/soi_sbend_gds.py' | relative_url }}) · [`code/soi_sbend_fdtdx.py` (3D JAX GPU)]({{ '/code/soi_sbend_fdtdx.py' | relative_url }}) · [`assets/meep/29/result.json`]({{ '/assets/meep/29/result.json' | relative_url }})
+- **Further reading:** [Meep · GDSII Import](https://meep.readthedocs.io/en/latest/Python_Tutorials/GDS_Import/) · [gdsfactory documentation](https://gdsfactory.github.io/gdsfactory/) · [04 · Straight waveguide]({{ '/en/straight-waveguide/' | relative_url }}) · [05 · 90° waveguide bend]({{ '/en/waveguide-bend-90/' | relative_url }})

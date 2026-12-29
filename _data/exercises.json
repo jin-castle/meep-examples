@@ -253,14 +253,14 @@
   },
   "29": {
     "ko": {
-      "title": "GDSII S-Bend의 DRC 통과 길이와 솔버 교차검증 읽기",
-      "question": "1550 nm 표에서 L = 2.0 µm와 L = 8.0 µm의 3D Meep 삽입손실(IL)을 비교하고, PML 앞에서 절단된 GDS가 왜 10.98 dB의 낮은 반사손실을 보였는지 설명해 보세요.",
-      "answer": "3D Meep 삽입손실은 L = 2.0 µm(R_min = 0.65 µm, DRC 위반)의 1.469 dB에서 L = 8.0 µm(R_min = 6.67 µm, DRC 통과)의 0.0012 dB로 급감합니다. 포트 핀에서 실리콘 리드를 끊으면 PML 앞에서 코어-클래딩 단면 반사(~8%)가 발생해 반사손실이 41.6 dB(3D)/37.1 dB(2D)에서 10.98 dB로 악화됩니다."
+      "title": "S-Bend 길이 L에 따른 투과율과 파운드리 최소 반경 읽기",
+      "question": "Δy = 2.0 µm 오프셋 표에서 L = 2.0 µm, L = 4.0 µm, L = 8.0 µm의 1550 nm 가이드 투과율(%)과 최소 곡률반경(R_min)을 비교해 보세요. 왜 L = 4 µm 대신 L = 6~8 µm를 선택하나요?",
+      "answer": "투과율은 L = 2.0 µm에서 71.30%(R_min = 0.65 µm), L = 4.0 µm에서 99.14%(R_min = 2.09 µm), L = 8.0 µm에서 99.97%(R_min = 6.67 µm)입니다. L = 4.0 µm는 광학 손실은 작지만 R_min이 3.5 µm 파운드리 설계 규칙에 미달하므로 L = 6~8 µm를 선택합니다."
     },
     "en": {
-      "title": "Read the DRC bend-radius knee and PML-truncation trap",
-      "question": "Compare the 1550 nm 3D Meep insertion loss at L = 2.0 µm versus L = 8.0 µm, and explain why truncating the GDS leads at the port pins drops return loss to 10.98 dB.",
-      "answer": "3D Meep insertion loss drops from 1.469 dB at L = 2.0 µm (R_min = 0.65 µm, DRC violation) to 0.0012 dB at L = 8.0 µm (R_min = 6.67 µm, DRC clean). Truncating silicon leads before PML creates an artificial silicon-to-oxide facet (~8% Fresnel reflection), collapsing return loss from 37–42 dB to 10.98 dB."
+      "title": "Choose a foundry-safe S-bend length from the parameter sweep",
+      "question": "Compare the 1550 nm guided transmission (%) and minimum bend radius (R_min) at L = 2.0 µm, 4.0 µm, and 8.0 µm for a 2.0 µm offset. Why choose L = 6–8 µm over L = 4 µm?",
+      "answer": "Guided transmission rises from 71.30% at L = 2.0 µm (R_min = 0.65 µm) to 99.14% at L = 4.0 µm (R_min = 2.09 µm) and 99.97% at L = 8.0 µm (R_min = 6.67 µm). Although L = 4.0 µm has low optical loss, its 2.09 µm radius fails the 3.5 µm foundry rule, making L = 6–8 µm the safe choice."
     }
   }
 }
