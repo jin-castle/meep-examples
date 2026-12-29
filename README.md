@@ -1,9 +1,9 @@
 # meep-examples
 
-Meep (FDTD) 공식 예제 해설 시리즈 — 입문자용. 사이트: https://jin-castle.github.io/meep-examples/ · 영문 블로그 시리즈 (25편): https://materialagenteer.tistory.com/category/Open-Source%20Simulations
+Meep (FDTD) 공식 예제 해설 시리즈 — 입문자용. 사이트: https://jin-castle.github.io/meep-examples/ · 영문 블로그 시리즈 (26편): https://materialagenteer.tistory.com/category/Open-Source%20Simulations
 
 A beginner-friendly walkthrough of the official [Meep](https://meep.readthedocs.io/) examples, ordered like a 10-week applied-electromagnetics course (post number = week − 1; weeks 2–10 → posts 01–09), followed by season 2 (posts 10–16: the journey of a point source, from a mirror to light extraction and the far field).
-Full Korean and English editions, with shared scientific results and English code comments. Published numerical results retain their execution records; new lessons can reuse those saved runs with explicit source hashes. The current catalog has 24 numbered examples and two topic pages. Numbers reserved by earlier posts are retained.
+Full Korean and English editions, with shared scientific results and English code comments. Published numerical results retain their execution records; new lessons can reuse those saved runs with explicit source hashes. The current catalog has 25 numbered examples and two topic pages. Numbers reserved by earlier posts are retained.
 
 | # | Post | Script | Key numbers (Meep 1.33.0) |
 |---|------|--------|---------------------------|
@@ -31,6 +31,7 @@ Full Korean and English editions, with shared scientific results and English cod
 | 26 | 광결정 결함 공진기 — Harminv와 좁은 투과 공진 | `code/photonic_crystal_cavity.py` | N=3 Q 372.408 vs Lorentz fit 370.395; dense T peak 0.92843; tutorial Q=8750 not reproduced |
 | 27 | 모드 분해 — 기준장 차감과 flux 진단 | `code/mode_decomposition.py` | res-50 reflected flux becomes negative; refinement-gap test fails; no validated adiabatic-efficiency claim |
 | 28 | 평행 도파로의 광력 — Maxwell 응력과 모드 미분 | `code/parallel_waveguide_force.py`, `code/parallel_waveguide_mpb.py` | fixed-k and fixed-ω curves compared separately; symmetric/antisymmetric modal forces |
+| 29 | 220 nm SOI S-Bend와 GDSII 라운드트립 — gdsfactory 5-레이어 `.gds`, Meep 2D/3D · JAX `fdtdx` 교차검증 | `code/soi_sbend_gds.py`, `code/soi_sbend_fdtdx.py` | L = 8 µm (`soi_sbend.gds`, R_min = 6.67 µm): 2D IL 0.0060 dB, 3D Meep IL 0.0012 dB (RL 41.6 dB); L = 2 µm: 3D Meep 1.469 dB vs fdtdx 1.645 dB; port-truncated facet RL 10.98 dB |
 | topic | Metalens 위상 지도와 PB 위상 — 이상적 렌즈 위상, 2π 접기, 격자 샘플링 (`/metalens/`) | `code/metalens_*.py` (numpy, no Meep) | 1D scalar check: sampled PB phase focuses with FWHM 499 nm vs 493 nm for the continuous ideal phase (peak 0.95); the opposite circular polarization diverges |
 
 ## Learning routes
@@ -44,7 +45,7 @@ Full Korean and English editions, with shared scientific results and English cod
 
 17/18/19/20/21/25/26/27 use the same seven-step bilingual lesson structure, four illustration variants and pauseable, reduced-motion-aware intro loops. Their intros are explicitly labelled analytic concept animations; saved Meep plots and JSON/NPZ files remain separate.
 
-## English Tutorial Blog Series (Track 1–5 · 25 Tutorials)
+## English Tutorial Blog Series (Track 1–6 · 26 Tutorials)
 
 Step-by-step English walkthroughs with top time-domain wave animations (GIFs), simulation layout schematics, standalone Meep 1.33.0 Python scripts, and verified benchmark charts are published on [Material Agenteer — Open-Source Simulations](https://materialagenteer.tistory.com/category/Open-Source%20Simulations):
 
@@ -75,6 +76,7 @@ Step-by-step English walkthroughs with top time-domain wave animations (GIFs), s
 | **Track 5 · 02** | [LDOS and the Purcell Factor in Meep: How a Cavity Changes Emission](https://materialagenteer.tistory.com/entry/LDOS-and-the-Purcell-Factor-in-Meep-How-a-Cavity-Changes-Emission) | `#11` · `code/cavity_ldos.py` |
 | **Track 5 · 03** | [Cylindrical Coordinates in Meep: Model On-Axis and Off-Axis Dipoles](https://materialagenteer.tistory.com/entry/Cylindrical-Coordinates-in-Meep-Model-On-Axis-and-Off-Axis-Dipoles) | `#13` · `code/cylindrical_dipole.py` |
 | **Track 5 · 04** | [Light Extraction Efficiency in Meep: How Much Dipole Power Reaches Air?](https://materialagenteer.tistory.com/entry/Light-Extraction-Efficiency-in-Meep-How-Much-Dipole-Power-Reaches-Air) | `#14` · `code/extraction_efficiency.py` |
+| **Track 6 · 01** | [220 nm SOI S-Bend in Meep and gdsfactory: From GDSII Layout to 3D S-Parameters](https://materialagenteer.tistory.com/entry/220-nm-SOI-S-Bend-in-Meep-and-gdsfactory-From-GDSII-Layout-to-3D-S-Parameters) | `#29` · `code/soi_sbend_gds.py` · `assets/gds/soi_sbend.gds` |
 
 ## Beam Lab
 

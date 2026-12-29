@@ -148,5 +148,11 @@
     "track": "Track 2 · 09",
     "title": "Beam Lab in Meep: Compare Gaussian, Vortex and Airy Beams",
     "url": "https://materialagenteer.tistory.com/entry/Beam-Lab-in-Meep-Compare-Gaussian-Vortex-and-Airy-Beams"
+  },
+  {
+    "route": "/soi-sbend-gds/",
+    "track": "Track 6 · 01",
+    "title": "220 nm SOI S-Bend in Meep and gdsfactory: From GDSII Layout to 3D S-Parameters",
+    "url": "https://materialagenteer.tistory.com/entry/220-nm-SOI-S-Bend-in-Meep-and-gdsfactory-From-GDSII-Layout-to-3D-S-Parameters"
   }
 ]
