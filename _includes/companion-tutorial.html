@@ -1,0 +1,12 @@
+{% assign tutorial = nil %}
+{% for item in site.data.tistory_tutorials %}
+  {% assign en_route = '/en' | append: item.route %}
+  {% if page.url == item.route or page.url == en_route %}{% assign tutorial = item %}{% endif %}
+{% endfor %}
+{% if tutorial %}
+<aside class="lesson-note companion-tutorial" aria-label="{% if lang == 'en' %}Companion English tutorial blog post{% else %}연계 영문 튜토리얼 블로그 포스트{% endif %}">
+  <p class="companion-eyebrow"><strong>{% if lang == 'en' %}Companion English Tutorial{% else %}연계 영문 튜토리얼 블로그{% endif %}</strong> · <span>Material Agenteer ({{ tutorial.track | escape }})</span></p>
+  <p class="companion-link"><a href="{{ tutorial.url | escape }}">{{ tutorial.title | escape }} ↗</a></p>
+  <p class="companion-desc">{% if lang == 'en' %}Step-by-step English walkthrough with a time-domain FDTD wave animation, simulation layout schematic, standalone Meep 1.33.0 Python script, and benchmark plots.{% else %}상단 시간 영역 FDTD 파동 애니메이션(GIF), 시뮬레이션 레이아웃 도해, 단독 실행 가능한 Meep 1.33.0 Python 코드와 검증 그래프를 함께 담은 영문 실전 가이드입니다.{% endif %} <a href="https://materialagenteer.tistory.com/category/Open-Source%20Simulations">{% if lang == 'en' %}Browse all 25 tutorials →{% else %}25편 전체 시리즈 보기 →{% endif %}</a></p>
+</aside>
+{% endif %}

@@ -7,4 +7,9 @@
 .source-credit { font-size: var(--text-small); line-height: 1.8; }
 .source-credit p { margin: 0 0 var(--space-3); }
 .source-credit p:last-child { margin-bottom: 0; }
+.companion-tutorial { font-size: var(--text-small); line-height: 1.8; border-left: 3px solid var(--cyan); }
+.companion-tutorial p { margin: 0 0 var(--space-2); }
+.companion-tutorial p:last-child { margin-bottom: 0; }
+.companion-tutorial .companion-link { font-size: var(--text-body); font-weight: 700; line-height: 1.5; }
+.companion-tutorial .companion-eyebrow span, .companion-tutorial .companion-desc { color: var(--ink-secondary); }
 .lesson-footer { line-height: 1.8; }

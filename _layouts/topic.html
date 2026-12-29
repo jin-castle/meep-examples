@@ -40,13 +40,14 @@
           </header>
           <div class="lesson-content">{{ content }}</div>
         </article>
+        {% include companion-tutorial.html %}
         {% include source-credit.html %}
         {% if page.related %}
         <nav class="lesson-pagination" aria-label="{{ ui.related }}">
           {% for item in page.related %}<a href="{{ item.url | relative_url }}"><span>{{ ui.related }}</span>{{ item.label | escape }}</a>{% endfor %}
         </nav>
         {% endif %}
-        <footer class="lesson-footer"><a href="{{ home_path | relative_url }}">Meep Examples</a> · {{ ui.footer }} · {% include rights-link.html %}</footer>
+        <footer class="lesson-footer"><a href="{{ home_path | relative_url }}">Meep Examples</a> · {{ ui.footer }} · <a href="https://materialagenteer.tistory.com/category/Open-Source%20Simulations">{% if lang == 'en' %}Tutorial Blog{% else %}튜토리얼 블로그{% endif %}</a> · {% include rights-link.html %}</footer>
       </main>
     </div>
     <dialog class="lesson-lightbox" aria-labelledby="lightbox-title">
