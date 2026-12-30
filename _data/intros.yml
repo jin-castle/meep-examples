@@ -131,3 +131,8 @@
   note: "gdsfactory로 생성한 .gds 도면(간격 150 nm, 폭 0.50 µm, 두께 0.22 µm)을 그대로 불러와 계산한 3D Meep 중앙 단면(z = 0) 시간영역 전기장 Re(Ey)입니다. L_c = 9.7 µm(왼쪽)는 Through와 Cross 포트로 절반씩 나뉘고, L_c = 22.0 µm(오른쪽)는 위쪽 Cross 도파로로 넘어갑니다."
   label_en: "A 1550 nm wave pulse entering two gdsfactory .gds 3D 220 nm SOI directional couplers (50:50 split L_c = 9.7 µm vs. full crossover L_c = 22.0 µm)"
   note_en: "Time-domain 3D Meep mid-plane (z = 0) electric field Re(Ey) simulated directly from gdsfactory .gds polygons (150 nm gap, 0.50 × 0.22 µm cores). At L_c = 9.7 µm (left) the wave splits evenly between Through and Cross ports; at L_c = 22.0 µm (right) it transfers into the upper Cross waveguide."
+"31":
+  label: "gdsfactory 도면(.gds)에서 불러온 3D 220 nm SOI 1×2 MMI 분배기(2중 자기결상 L_mmi = 5.5 µm 대 중앙 재결상 L_mmi = 11.5 µm)를 지나는 1550 nm 파동 펄스"
+  note: "gdsfactory로 생성한 .gds 도면(폭 2.50 µm, 테이퍼 1.00 µm, 두께 0.22 µm)을 그대로 불러와 계산한 3D Meep 중앙 단면(z = 0) 시간영역 전기장 Re(Ey)입니다. L_mmi = 5.5 µm(왼쪽)는 두 출력 테이퍼로 49.0%씩 균등 분배되고, L_mmi = 11.5 µm(오른쪽)는 중앙 250 nm 틈새로 다시 모여 산란됩니다."
+  label_en: "A 1550 nm wave pulse entering two gdsfactory .gds 3D 220 nm SOI 1×2 MMI splitters (2-fold focus L_mmi = 5.5 µm vs. center re-focus L_mmi = 11.5 µm)"
+  note_en: "Time-domain 3D Meep mid-plane (z = 0) electric field Re(Ey) simulated directly from gdsfactory .gds polygons (2.50 µm MMI width, 1.00 µm tapers, 0.22 µm thickness). At L_mmi = 5.5 µm (left) two self-images exit cleanly at 49.0% per arm; at L_mmi = 11.5 µm (right) the wave re-focuses onto the central 250 nm gap."

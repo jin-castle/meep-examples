@@ -274,5 +274,17 @@
       "question": "Compare the 1550 nm Through and Cross percentages at L_c = 0.0 µm, 9.7 µm, and 11.2 µm for a 150 nm gap. Why does 50:50 splitting occur at L_c = 9.7 µm instead of half the straight beat length (12.2 µm)?",
       "answer": "Cross output rises from 2.41% at L_c = 0.0 µm to 49.55% (Through 49.53%) at L_c = 9.7 µm and 59.04% at L_c = 11.2 µm. Because the approaching and departing S-bends already contribute ~2.4 µm of effective coupling (2.41% at L_c = 0), the full .gds layout reaches 50:50 about 2.5 µm earlier than the bare straight-bar formula."
     }
+  },
+  "31": {
+    "ko": {
+      "title": "자기결상 길이와 C-Band 평탄도로 결합기 대 MMI 선택하기",
+      "question": "표에서 L_mmi = 5.5 µm와 11.5 µm의 1550 nm 총 가이드 출력(%)을 비교하고, 1500~1600 nm 대역에서 30편 방향성 결합기(L_c = 9.7 µm)와 이번 1×2 MMI의 단일 포트 출력 변동 폭을 비교해 보세요.",
+      "answer": "1550 nm 총 가이드 출력은 L_mmi = 5.5 µm(2중 자기결상)에서 97.94%(포트당 48.97%)이지만 두 배 길이인 11.5 µm에서는 중앙 250 nm 틈새로 재결상되어 15.84%로 급감합니다. 1500~1600 nm 대역에서 방향성 결합기는 36.8%~65.5%로 크게 기울어지는 반면, 1×2 MMI는 47.7%~49.3% 안에 평탄하게 머무릅니다."
+    },
+    "en": {
+      "title": "Compare self-imaging length and C-band flatness against a directional coupler",
+      "question": "Compare the 1550 nm total guided transmission (%) at L_mmi = 5.5 µm versus 11.5 µm, and compare the 1500–1600 nm per-port output swing of this 1×2 MMI against Chapter 30's directional coupler (L_c = 9.7 µm).",
+      "answer": "At 1550 nm, total guided power drops from 97.94% (48.97% per arm) at the two-fold focus L_mmi = 5.5 µm down to 15.84% at 11.5 µm where the wave re-focuses onto the central 250 nm gap. Across 1500–1600 nm, the directional coupler swings from 36.8% to 65.5%, whereas each 1×2 MMI arm stays flat between 47.7% and 49.3%."
+    }
   }
 }

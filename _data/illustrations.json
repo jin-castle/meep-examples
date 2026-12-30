@@ -102,5 +102,9 @@
   "30": {
     "ko": "두 실리콘 도파로 사이의 50:50 방향성 결합",
     "en": "50:50 directional coupling between two silicon waveguides"
+  },
+  "31": {
+    "ko": "다중모드 간섭(MMI) 자기결상을 이용한 광대역 1×2 분배",
+    "en": "Wideband 1×2 splitting via multimode self-imaging"
   }
 }

@@ -199,6 +199,26 @@
         "search": "30 silicon photonics SOI directional coupler 50:50 splitter GDSII gdsfactory gdstk supermode beat length",
         "alt": "Concept diagram of a 4-port 220 nm SOI directional coupler with a 150 nm coupling gap and Through/Cross port monitors"
       }
+    },
+    {
+      "part": "31",
+      "slug": "soi-mmi1x2-gds",
+      "category": "guide",
+      "name": "220 nm SOI 1×2 MMI splitter & GDSII",
+      "ko": {
+        "kicker": "31 · 실리콘 포토닉스 GDSII",
+        "title": "왜 파장이 바뀌어도 흔들리지 않는 50:50 분배에는 1×2 MMI를 쓸까요?",
+        "summary": "gdsfactory로 220 nm SOI 1×2 다중모드 간섭(MMI) 분배기(.gds)를 설계하고, 3D Meep에서 자기결상 길이 L_mmi 스윕과 1500~1600 nm 광대역 평탄도를 방향성 결합기와 비교합니다.",
+        "search": "31 silicon photonics SOI 1x2 MMI multimode interference splitter self-imaging wideband 50:50 GDSII gdsfactory gdstk 다중모드 간섭계 자기결상 광분배기",
+        "alt": "넓은 다중모드 실리콘 슬랩 안에서 빛이 두 개의 대칭 초점으로 나뉘는 220 nm SOI 1×2 MMI 분배기 개념도"
+      },
+      "en": {
+        "kicker": "31 · Silicon photonics GDSII",
+        "title": "Why use a 220 nm SOI 1×2 MMI splitter for wideband 50:50 splitting?",
+        "summary": "Design a 220 nm SOI 1×2 multimode interference (MMI) splitter (.gds) in gdsfactory, sweep cavity length L_mmi in 3D Meep, and compare its 1500–1600 nm C-band flatness against a directional coupler.",
+        "search": "31 silicon photonics SOI 1x2 MMI multimode interference splitter self-imaging wideband 50:50 GDSII gdsfactory gdstk",
+        "alt": "Concept diagram of a 220 nm SOI 1×2 MMI splitter dividing input light into two symmetric self-imaged output arms"
+      }
     }
   ],
   "paths": [

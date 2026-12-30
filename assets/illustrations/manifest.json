@@ -1396,6 +1396,58 @@
       "generationMethod": "Procedural Matplotlib orthographic scientific schematic",
       "generationPrompt": "4-port 220 nm SOI GDSII directional coupler bringing two 500 x 220 nm waveguides to a 150 nm evanescent coupling gap for 50:50 Through/Cross splitting; explanatory concept schematic.",
       "review": "Geometry, labels and light/dark variants inspected; explanatory concept only."
+    },
+    {
+      "file": "31.ko.light.png",
+      "chapter": "31",
+      "locale": "ko",
+      "theme": "light",
+      "width": 1620,
+      "height": 972,
+      "bytes": 95896,
+      "sha256": "d3cac360f1ce5517a26ca03d86d37e93167bc49037d466bfc6b59da2317e6cf7",
+      "generationMethod": "Procedural Matplotlib orthographic scientific schematic",
+      "generationPrompt": "3-port 220 nm SOI GDSII 1x2 multimode interference (MMI) splitter with adiabatic tapers and two-fold self-imaging output monitor planes; explanatory concept schematic.",
+      "review": "Geometry, labels and light/dark variants inspected; explanatory concept only."
+    },
+    {
+      "file": "31.ko.dark.png",
+      "chapter": "31",
+      "locale": "ko",
+      "theme": "dark",
+      "width": 1620,
+      "height": 972,
+      "bytes": 102736,
+      "sha256": "2b4934b97f764cdb55a66672c3fa1d04836051af60bd4c5ed06d1aca1e1142aa",
+      "generationMethod": "Procedural Matplotlib orthographic scientific schematic",
+      "generationPrompt": "3-port 220 nm SOI GDSII 1x2 multimode interference (MMI) splitter with adiabatic tapers and two-fold self-imaging output monitor planes; explanatory concept schematic.",
+      "review": "Geometry, labels and light/dark variants inspected; explanatory concept only."
+    },
+    {
+      "file": "31.en.light.png",
+      "chapter": "31",
+      "locale": "en",
+      "theme": "light",
+      "width": 1620,
+      "height": 972,
+      "bytes": 100329,
+      "sha256": "24872545bd169d3738f2ec23ff6393bfee7e46ef68442127500d712fbc126b51",
+      "generationMethod": "Procedural Matplotlib orthographic scientific schematic",
+      "generationPrompt": "3-port 220 nm SOI GDSII 1x2 multimode interference (MMI) splitter with adiabatic tapers and two-fold self-imaging output monitor planes; explanatory concept schematic.",
+      "review": "Geometry, labels and light/dark variants inspected; explanatory concept only."
+    },
+    {
+      "file": "31.en.dark.png",
+      "chapter": "31",
+      "locale": "en",
+      "theme": "dark",
+      "width": 1620,
+      "height": 972,
+      "bytes": 107272,
+      "sha256": "69d004b91b3c9ba07f567e5db27e7d80937b61882ca03ed222eff0584d05b6c8",
+      "generationMethod": "Procedural Matplotlib orthographic scientific schematic",
+      "generationPrompt": "3-port 220 nm SOI GDSII 1x2 multimode interference (MMI) splitter with adiabatic tapers and two-fold self-imaging output monitor planes; explanatory concept schematic.",
+      "review": "Geometry, labels and light/dark variants inspected; explanatory concept only."
     }
   ],
   "updatedAt": "2026-12-30"

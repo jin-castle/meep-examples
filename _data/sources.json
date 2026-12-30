@@ -424,6 +424,17 @@
     "contribution": {"ko": "gdsfactory 4-포트 220 nm SOI 방향성 결합기 GDSII 도면(soi_directional_coupler_5050.gds, 간격 150 nm) 제작, gdstk 슬라이싱 기반 3D Meep 1.33.0 결합 길이 L_c 스윕, 짝·홀 슈퍼모드 맥놀이 길이 및 S-Bend 사전 결합 효과 검증, C-band 분기 스펙트럼과 Colab 노트북을 새로 작성했습니다.", "en": "Newly authored a 4-port gdsfactory 220 nm SOI directional coupler GDSII layout (soi_directional_coupler_5050.gds, 150 nm gap), gdstk-sliced 3D Meep 1.33.0 coupling-length sweep, even/odd supermode beat-length and S-bend pre-coupling analysis, broadband C-band splitting spectra, and a Colab notebook."}
   },
   {
+    "id": "31", "part": 31, "url": "/soi-mmi1x2-gds/",
+    "title": {"ko": "220 nm SOI 1×2 MMI 광대역 50:50 분배기와 GDSII 설계", "en": "220 nm SOI 1×2 MMI wideband 50:50 splitter and GDSII layout"},
+    "files": ["code/soi_mmi1x2_gds.py", "assets/gds/soi_mmi1x2_5050.gds", "notebooks/Track6_03_SOI_MMI1x2_GDS.ipynb"],
+    "references": [
+      {"label": "Meep · GDSII Import", "url": "https://meep.readthedocs.io/en/latest/Python_Tutorials/GDS_Import/"},
+      {"label": "Meep · Mode Decomposition", "url": "https://meep.readthedocs.io/en/latest/Python_Tutorials/Mode_Decomposition/"},
+      {"label": "gdsfactory · photonics layout framework", "url": "https://gdsfactory.github.io/gdsfactory/"}
+    ],
+    "contribution": {"ko": "gdsfactory 3-포트 220 nm SOI 1×2 다중모드 간섭(MMI) 분배기 GDSII 도면(soi_mmi1x2_5050.gds, 테이퍼 및 S-Bend 팬아웃 포함) 제작, 멀티코어 MPICH 3D Meep 1.33.0 다중모드 길이 L_mmi 스윕, 대칭 슬랩 모드(TE0·TE2) 2중 자기결상 분석, 1500~1600 nm C-band 광대역 평탄도와 방향성 결합기 비교 및 Colab 노트북을 새로 작성했습니다.", "en": "Newly authored a 3-port gdsfactory 220 nm SOI 1×2 multimode interference (MMI) splitter GDSII layout (soi_mmi1x2_5050.gds with adiabatic tapers and DRC-clean S-bend fan-outs), multi-core MPICH 3D Meep 1.33.0 cavity-length L_mmi sweep, symmetric slab-mode (TE0/TE2) two-fold self-imaging analysis, 1500–1600 nm C-band flatness comparison against the directional coupler, and a Colab notebook."}
+  },
+  {
     "id": "metalens", "url": "/metalens/",
     "title": {"ko": "메타렌즈 위상과 PB 위상", "en": "Metalens phase maps and PB phase"},
     "files": ["code/metalens_edge_patterns.py", "code/metalens_radius_layout.py", "code/metalens_three_types.py", "code/metalens_phase_anim.py", "code/metalens_ideal_pb.py"],
