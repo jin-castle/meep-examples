@@ -160,5 +160,11 @@
     "track": "Track 6 · 02",
     "title": "220 nm SOI Directional Coupler in Meep and gdsfactory: Design a 50:50 Splitter in GDSII",
     "url": "https://materialagenteer.tistory.com/entry/220-nm-SOI-Directional-Coupler-in-Meep-and-gdsfactory-Design-a-5050-Splitter-in-GDSII"
+  },
+  {
+    "route": "/soi-mmi1x2-gds/",
+    "track": "Track 6 · 03",
+    "title": "220 nm SOI 1x2 MMI Splitter in Meep and gdsfactory: Wideband 50:50 Splitting in GDSII",
+    "url": "https://materialagenteer.tistory.com/entry/220-nm-SOI-1x2-MMI-Splitter-in-Meep-and-gdsfactory-Wideband-5050-Splitting-in-GDSII"
   }
 ]
