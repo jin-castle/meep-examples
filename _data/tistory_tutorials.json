@@ -154,5 +154,11 @@
     "track": "Track 6 · 01",
     "title": "220 nm SOI S-Bend in Meep and gdsfactory: From GDSII Layout to 3D S-Parameters",
     "url": "https://materialagenteer.tistory.com/entry/220-nm-SOI-S-Bend-in-Meep-and-gdsfactory-From-GDSII-Layout-to-3D-S-Parameters"
+  },
+  {
+    "route": "/soi-directional-coupler-gds/",
+    "track": "Track 6 · 02",
+    "title": "220 nm SOI Directional Coupler in Meep and gdsfactory: Design a 50:50 Splitter in GDSII",
+    "url": "https://materialagenteer.tistory.com/entry/220-nm-SOI-Directional-Coupler-in-Meep-and-gdsfactory-Design-a-5050-Splitter-in-GDSII"
   }
 ]
