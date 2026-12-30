@@ -1292,7 +1292,111 @@
       "generationMethod": "Procedural Matplotlib orthographic scientific schematic",
       "generationPrompt": "2D guide widens from w1=1 to w2=2 through a taper. Input-side modal monitor and separate forward/backward direction markers; no power fractions or solved modes encoded.",
       "review": "Geometry, labels and light/dark variants inspected; explanatory concept only."
+    },
+    {
+      "file": "29.ko.light.png",
+      "chapter": "29",
+      "locale": "ko",
+      "theme": "light",
+      "width": 1620,
+      "height": 972,
+      "bytes": 81863,
+      "sha256": "85a833b3f48f1d4f69c4e402ca57557d847ed09fae440212ddec0dcbc182a118",
+      "generationMethod": "Procedural Matplotlib orthographic scientific schematic",
+      "generationPrompt": "220 nm SOI GDSII S-bend waveguide (500 x 220 nm Si in SiO2) shifting laterally between input and output mode monitor planes; explanatory concept schematic.",
+      "review": "Geometry, labels and light/dark variants inspected; explanatory concept only."
+    },
+    {
+      "file": "29.ko.dark.png",
+      "chapter": "29",
+      "locale": "ko",
+      "theme": "dark",
+      "width": 1620,
+      "height": 972,
+      "bytes": 87379,
+      "sha256": "5d757166b726e6ca59bffcd0b5c4075ad2ed2b28ccd548689b53e0dce7f99e57",
+      "generationMethod": "Procedural Matplotlib orthographic scientific schematic",
+      "generationPrompt": "220 nm SOI GDSII S-bend waveguide (500 x 220 nm Si in SiO2) shifting laterally between input and output mode monitor planes; explanatory concept schematic.",
+      "review": "Geometry, labels and light/dark variants inspected; explanatory concept only."
+    },
+    {
+      "file": "29.en.light.png",
+      "chapter": "29",
+      "locale": "en",
+      "theme": "light",
+      "width": 1620,
+      "height": 972,
+      "bytes": 80866,
+      "sha256": "7c2ba92fc409947061385c42360dc269d2de208b4915ef08213861fd04c56c3c",
+      "generationMethod": "Procedural Matplotlib orthographic scientific schematic",
+      "generationPrompt": "220 nm SOI GDSII S-bend waveguide (500 x 220 nm Si in SiO2) shifting laterally between input and output mode monitor planes; explanatory concept schematic.",
+      "review": "Geometry, labels and light/dark variants inspected; explanatory concept only."
+    },
+    {
+      "file": "29.en.dark.png",
+      "chapter": "29",
+      "locale": "en",
+      "theme": "dark",
+      "width": 1620,
+      "height": 972,
+      "bytes": 86511,
+      "sha256": "8e013e43d1365087c20a146da057150f17d21e00511d99f4450b1cd5ebd2e099",
+      "generationMethod": "Procedural Matplotlib orthographic scientific schematic",
+      "generationPrompt": "220 nm SOI GDSII S-bend waveguide (500 x 220 nm Si in SiO2) shifting laterally between input and output mode monitor planes; explanatory concept schematic.",
+      "review": "Geometry, labels and light/dark variants inspected; explanatory concept only."
+    },
+    {
+      "file": "30.ko.light.png",
+      "chapter": "30",
+      "locale": "ko",
+      "theme": "light",
+      "width": 1620,
+      "height": 972,
+      "bytes": 101739,
+      "sha256": "a68c3557c9b726f8bf098a111d02c6ea55468db40305cab47d8e2e19fd877598",
+      "generationMethod": "Procedural Matplotlib orthographic scientific schematic",
+      "generationPrompt": "4-port 220 nm SOI GDSII directional coupler bringing two 500 x 220 nm waveguides to a 150 nm evanescent coupling gap for 50:50 Through/Cross splitting; explanatory concept schematic.",
+      "review": "Geometry, labels and light/dark variants inspected; explanatory concept only."
+    },
+    {
+      "file": "30.ko.dark.png",
+      "chapter": "30",
+      "locale": "ko",
+      "theme": "dark",
+      "width": 1620,
+      "height": 972,
+      "bytes": 106985,
+      "sha256": "4fe8fc4c6ddde64184f35eaf209616ed92e42d3c674d8169b66f8216a828c17d",
+      "generationMethod": "Procedural Matplotlib orthographic scientific schematic",
+      "generationPrompt": "4-port 220 nm SOI GDSII directional coupler bringing two 500 x 220 nm waveguides to a 150 nm evanescent coupling gap for 50:50 Through/Cross splitting; explanatory concept schematic.",
+      "review": "Geometry, labels and light/dark variants inspected; explanatory concept only."
+    },
+    {
+      "file": "30.en.light.png",
+      "chapter": "30",
+      "locale": "en",
+      "theme": "light",
+      "width": 1620,
+      "height": 972,
+      "bytes": 100814,
+      "sha256": "cbaa2e990b273dd8df8ae81052540395e949318fd54f5ef8863f0d6fdafe693a",
+      "generationMethod": "Procedural Matplotlib orthographic scientific schematic",
+      "generationPrompt": "4-port 220 nm SOI GDSII directional coupler bringing two 500 x 220 nm waveguides to a 150 nm evanescent coupling gap for 50:50 Through/Cross splitting; explanatory concept schematic.",
+      "review": "Geometry, labels and light/dark variants inspected; explanatory concept only."
+    },
+    {
+      "file": "30.en.dark.png",
+      "chapter": "30",
+      "locale": "en",
+      "theme": "dark",
+      "width": 1620,
+      "height": 972,
+      "bytes": 106226,
+      "sha256": "2ed16ff6142fb3d68ee208b14f83b6cfedf72da69685f28378e105b82d35b8f6",
+      "generationMethod": "Procedural Matplotlib orthographic scientific schematic",
+      "generationPrompt": "4-port 220 nm SOI GDSII directional coupler bringing two 500 x 220 nm waveguides to a 150 nm evanescent coupling gap for 50:50 Through/Cross splitting; explanatory concept schematic.",
+      "review": "Geometry, labels and light/dark variants inspected; explanatory concept only."
     }
   ],
-  "updatedAt": "2026-11-10"
+  "updatedAt": "2026-12-30"
 }

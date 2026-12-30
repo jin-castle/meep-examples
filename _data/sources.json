@@ -412,6 +412,18 @@
     "contribution": {"ko": "gdsfactory 5-레이어 GDSII 테스트벤치(soi_sbend.gds) 제작, gdstk 폴리곤 변환, 220 nm SOI S-Bend의 Meep 2D 슬래브 EIM·Meep 3D SOI·JAX 기반 3D fdtdx 0.6.2 S-파라미터 교차검증, PML 절단 단면 반사 진단 및 Colab GPU 노트북을 새로 작성했습니다.", "en": "Newly authored a 5-layer gdsfactory GDSII testbench (soi_sbend.gds), gdstk polygon ingestion, Meep 2D Slab-EIM / Meep 3D 220 nm SOI / JAX 3D fdtdx 0.6.2 S-parameter cross-checks, a PML port-truncation facet diagnostic, and a Colab GPU notebook."}
   },
   {
+    "id": "30", "part": 30, "url": "/soi-directional-coupler-gds/",
+    "title": {"ko": "220 nm SOI 50:50 방향성 결합기와 GDSII 설계", "en": "220 nm SOI 50:50 directional coupler and GDSII layout"},
+    "files": ["code/soi_directional_coupler_gds.py", "assets/gds/soi_directional_coupler_5050.gds", "notebooks/Track6_02_SOI_Directional_Coupler_GDS.ipynb"],
+    "references": [
+      {"label": "Meep · GDSII Import", "url": "https://meep.readthedocs.io/en/latest/Python_Tutorials/GDS_Import/"},
+      {"label": "Meep · coupler.py", "url": "https://github.com/NanoComp/meep/blob/master/python/examples/coupler.py"},
+      {"label": "Meep · Mode Decomposition", "url": "https://meep.readthedocs.io/en/latest/Python_Tutorials/Mode_Decomposition/"},
+      {"label": "gdsfactory · photonics layout framework", "url": "https://gdsfactory.github.io/gdsfactory/"}
+    ],
+    "contribution": {"ko": "gdsfactory 4-포트 220 nm SOI 방향성 결합기 GDSII 도면(soi_directional_coupler_5050.gds, 간격 150 nm) 제작, gdstk 슬라이싱 기반 3D Meep 1.33.0 결합 길이 L_c 스윕, 짝·홀 슈퍼모드 맥놀이 길이 및 S-Bend 사전 결합 효과 검증, C-band 분기 스펙트럼과 Colab 노트북을 새로 작성했습니다.", "en": "Newly authored a 4-port gdsfactory 220 nm SOI directional coupler GDSII layout (soi_directional_coupler_5050.gds, 150 nm gap), gdstk-sliced 3D Meep 1.33.0 coupling-length sweep, even/odd supermode beat-length and S-bend pre-coupling analysis, broadband C-band splitting spectra, and a Colab notebook."}
+  },
+  {
     "id": "metalens", "url": "/metalens/",
     "title": {"ko": "메타렌즈 위상과 PB 위상", "en": "Metalens phase maps and PB phase"},
     "files": ["code/metalens_edge_patterns.py", "code/metalens_radius_layout.py", "code/metalens_three_types.py", "code/metalens_phase_anim.py", "code/metalens_ideal_pb.py"],

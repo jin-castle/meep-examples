@@ -3,7 +3,7 @@
 Meep (FDTD) 공식 예제 해설 시리즈 — 입문자용. 사이트: https://jin-castle.github.io/meep-examples/ · 영문 블로그 시리즈 (26편): https://materialagenteer.tistory.com/category/Open-Source%20Simulations
 
 A beginner-friendly walkthrough of the official [Meep](https://meep.readthedocs.io/) examples, ordered like a 10-week applied-electromagnetics course (post number = week − 1; weeks 2–10 → posts 01–09), followed by season 2 (posts 10–16: the journey of a point source, from a mirror to light extraction and the far field).
-Full Korean and English editions, with shared scientific results and English code comments. Published numerical results retain their execution records; new lessons can reuse those saved runs with explicit source hashes. The current catalog has 25 numbered examples and two topic pages. Numbers reserved by earlier posts are retained.
+Full Korean and English editions, with shared scientific results and English code comments. Published numerical results retain their execution records; new lessons can reuse those saved runs with explicit source hashes. The current catalog has 26 numbered examples and two topic pages. Numbers reserved by earlier posts are retained.
 
 | # | Post | Script | Key numbers (Meep 1.33.0) |
 |---|------|--------|---------------------------|
@@ -32,6 +32,7 @@ Full Korean and English editions, with shared scientific results and English cod
 | 27 | 모드 분해 — 기준장 차감과 flux 진단 | `code/mode_decomposition.py` | res-50 reflected flux becomes negative; refinement-gap test fails; no validated adiabatic-efficiency claim |
 | 28 | 평행 도파로의 광력 — Maxwell 응력과 모드 미분 | `code/parallel_waveguide_force.py`, `code/parallel_waveguide_mpb.py` | fixed-k and fixed-ω curves compared separately; symmetric/antisymmetric modal forces |
 | 29 | 220 nm SOI S-Bend와 GDSII 라운드트립 — gdsfactory 5-레이어 `.gds`, Meep 2D/3D · JAX `fdtdx` 교차검증 | `code/soi_sbend_gds.py`, `code/soi_sbend_fdtdx.py` | L = 8 µm (`soi_sbend.gds`, R_min = 6.67 µm): 2D IL 0.0060 dB, 3D Meep IL 0.0012 dB (RL 41.6 dB); L = 2 µm: 3D Meep 1.469 dB vs fdtdx 1.645 dB; port-truncated facet RL 10.98 dB |
+| 30 | 220 nm SOI 방향성 결합기와 GDSII — gdsfactory 4-포트 `.gds` (`gap = 150 nm`), 3D `50:50` 분기 및 S-Bend 사전 결합 | `code/soi_directional_coupler_gds.py` | L_c = 9.7 µm (`soi_directional_coupler_5050.gds`, R_min = 7.67 µm): 3D Through 49.53% / Cross 49.55% (EL 0.040 dB); L_c = 0 µm S-bend pre-coupling 2.41%; L_c = 22.0 µm full crossover 98.97% |
 | topic | Metalens 위상 지도와 PB 위상 — 이상적 렌즈 위상, 2π 접기, 격자 샘플링 (`/metalens/`) | `code/metalens_*.py` (numpy, no Meep) | 1D scalar check: sampled PB phase focuses with FWHM 499 nm vs 493 nm for the continuous ideal phase (peak 0.95); the opposite circular polarization diverges |
 
 ## Learning routes

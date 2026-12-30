@@ -262,5 +262,17 @@
       "question": "Compare the 1550 nm guided transmission (%) and minimum bend radius (R_min) at L = 2.0 µm, 4.0 µm, and 8.0 µm for a 2.0 µm offset. Why choose L = 6–8 µm over L = 4 µm?",
       "answer": "Guided transmission rises from 71.30% at L = 2.0 µm (R_min = 0.65 µm) to 99.14% at L = 4.0 µm (R_min = 2.09 µm) and 99.97% at L = 8.0 µm (R_min = 6.67 µm). Although L = 4.0 µm has low optical loss, its 2.09 µm radius fails the 3.5 µm foundry rule, making L = 6–8 µm the safe choice."
     }
+  },
+  "30": {
+    "ko": {
+      "title": "S-Bend 사전 결합을 반영해 50:50 결합 길이 고르기",
+      "question": "간격 150 nm 표에서 L_c = 0.0 µm, 9.7 µm, 11.2 µm의 1550 nm Through·Cross 분기비(%)를 비교하세요. 왜 직선 반주기(12.2 µm)보다 짧은 L_c = 9.7 µm에서 50:50 분기가 일어날까요?",
+      "answer": "Cross 출력 비율은 L_c = 0.0 µm에서 2.41%, L_c = 9.7 µm에서 49.55%(Through 49.53%), L_c = 11.2 µm에서 59.04%입니다. 좌우 S-Bend 접근·이탈 구간에서도 이미 약 2.4 µm 분량(2.41%)의 결합이 일어나기 때문에 순수 직선 반주기보다 약 2.5 µm 짧은 L_c = 9.7 µm가 실제 .gds 50:50 분기점이 됩니다."
+    },
+    "en": {
+      "title": "Pick the 50:50 coupling length when S-bend leads pre-couple light",
+      "question": "Compare the 1550 nm Through and Cross percentages at L_c = 0.0 µm, 9.7 µm, and 11.2 µm for a 150 nm gap. Why does 50:50 splitting occur at L_c = 9.7 µm instead of half the straight beat length (12.2 µm)?",
+      "answer": "Cross output rises from 2.41% at L_c = 0.0 µm to 49.55% (Through 49.53%) at L_c = 9.7 µm and 59.04% at L_c = 11.2 µm. Because the approaching and departing S-bends already contribute ~2.4 µm of effective coupling (2.41% at L_c = 0), the full .gds layout reaches 50:50 about 2.5 µm earlier than the bare straight-bar formula."
+    }
   }
 }

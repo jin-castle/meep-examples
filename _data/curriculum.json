@@ -179,6 +179,26 @@
         "search": "29 silicon photonics SOI S-bend GDSII gdsfactory gdstk fdtdx S21 S11 DRC",
         "alt": "Concept diagram of a 220 nm SOI GDSII S-bend waveguide and port monitor planes"
       }
+    },
+    {
+      "part": "30",
+      "slug": "soi-directional-coupler-gds",
+      "category": "guide",
+      "name": "220 nm SOI 50:50 coupler & GDSII",
+      "ko": {
+        "kicker": "30 · 실리콘 포토닉스 GDSII",
+        "title": "두 실리콘 도파로를 얼마나 나란히 두어야 빛이 50:50으로 나뉠까요?",
+        "summary": "gdsfactory로 220 nm SOI 방향성 결합기(.gds, 간격 150 nm)를 설계하고, 3D Meep에서 결합 길이 L_c에 따른 Through·Cross 분기비와 S-Bend 사전 결합 효과를 확인합니다.",
+        "search": "30 silicon photonics SOI directional coupler 50:50 splitter GDSII gdsfactory gdstk supermode beat length 방향성 결합기 분배기",
+        "alt": "150 nm 간격으로 맞닿은 220 nm SOI 방향성 결합기와 Through·Cross 출력 모니터 평면을 보여 주는 개념도"
+      },
+      "en": {
+        "kicker": "30 · Silicon photonics GDSII",
+        "title": "How long should a 220 nm SOI directional coupler be for a 50:50 split?",
+        "summary": "Design a 220 nm SOI directional coupler (.gds, 150 nm gap) in gdsfactory and sweep coupling length L_c in 3D Meep to see Through/Cross splitting and S-bend pre-coupling.",
+        "search": "30 silicon photonics SOI directional coupler 50:50 splitter GDSII gdsfactory gdstk supermode beat length",
+        "alt": "Concept diagram of a 4-port 220 nm SOI directional coupler with a 150 nm coupling gap and Through/Cross port monitors"
+      }
     }
   ],
   "paths": [

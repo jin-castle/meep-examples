@@ -98,5 +98,9 @@
   "29": {
     "ko": "GDSII 레이아웃으로 검증하는 실리콘 S-Bend",
     "en": "Silicon S-bend verified from its GDSII layout"
+  },
+  "30": {
+    "ko": "두 실리콘 도파로 사이의 50:50 방향성 결합",
+    "en": "50:50 directional coupling between two silicon waveguides"
   }
 }
