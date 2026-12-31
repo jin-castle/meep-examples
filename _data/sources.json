@@ -446,6 +446,18 @@
     "contribution": {"ko": "검증된 1×2 MMI 분배기·결합기(L_mmi = 5.5 µm)와 S-Bend, TiN 열광학 히터 레이어를 결합한 gdsfactory 220 nm SOI 마하-젠더 간섭계 GDSII 도면(soi_mzi_switch.gds) 제작, 멀티코어 MPICH 3D Meep 1.33.0 열광학 위상(0~2π) 스위칭 스윕, 3D dn_eff/dn_Si 보정 및 120 µm 히터 등가 ΔT_π 환산, 1500~1600 nm C-band 광대역 ON/OFF 소광 스펙트럼 및 Colab 노트북을 새로 작성했습니다.", "en": "Newly authored a gdsfactory 220 nm SOI wideband Mach-Zehnder interferometer (MZI) thermo-optic switch GDSII layout (soi_mzi_switch.gds combining L_mmi = 5.5 µm 1×2 MMIs, DRC-clean S-bends, and a TiN heater mask layer), multi-core MPICH 3D Meep 1.33.0 0–2π phase-switching sweep, 3D dn_eff/dn_Si thermo-optic calibration, 1500–1600 nm C-band ON/OFF extinction spectra, and a Colab notebook."}
   },
   {
+    "id": "33", "part": 33, "url": "/soi-microring-add-drop-gds/",
+    "title": {"ko": "220 nm SOI 마이크로링 Add-Drop 파장 필터와 GDSII 설계", "en": "220 nm SOI microring add-drop wavelength filter and GDSII layout"},
+    "files": ["code/soi_microring_add_drop_gds.py", "assets/gds/soi_microring_add_drop.gds", "notebooks/Track6_05_SOI_Microring_Add_Drop_GDS.ipynb"],
+    "references": [
+      {"label": "Meep · GDSII Import", "url": "https://meep.readthedocs.io/en/latest/Python_Tutorials/GDS_Import/"},
+      {"label": "Meep · ring.py", "url": "https://github.com/NanoComp/meep/blob/master/python/examples/ring.py"},
+      {"label": "Meep · Mode Decomposition", "url": "https://meep.readthedocs.io/en/latest/Python_Tutorials/Mode_Decomposition/"},
+      {"label": "gdsfactory · photonics layout framework", "url": "https://gdsfactory.github.io/gdsfactory/"}
+    ],
+    "contribution": {"ko": "gdsfactory 4-포트 220 nm SOI 마이크로링 Add-Drop 파장 필터 GDSII 도면(soi_microring_add_drop.gds) 제작, 멀티코어 MPICH 3D Meep 1.33.0 버스-링 결합 간격(gap) 스윕, 역방향(-x) Drop 포트 기준 보정, 1500~1600 nm C-band 다채널 공진 스펙트럼(임계 결합·FSR·품질 계수 Q), 공진 대 비공진 3D 파동 비교 및 Colab 노트북을 새로 작성했습니다.", "en": "Newly authored a 4-port gdsfactory 220 nm SOI microring add-drop filter GDSII layout (soi_microring_add_drop.gds), multi-core MPICH 3D Meep 1.33.0 bus-to-ring coupling-gap sweep, direction-matched backward (-x) Drop-port calibration, 1500–1600 nm C-band resonant comb spectra (critical coupling, FSR, loaded Q), on- vs. off-resonance 3D wave visualizations, and a Colab notebook."}
+  },
+  {
     "id": "metalens", "url": "/metalens/",
     "title": {"ko": "메타렌즈 위상과 PB 위상", "en": "Metalens phase maps and PB phase"},
     "files": ["code/metalens_edge_patterns.py", "code/metalens_radius_layout.py", "code/metalens_three_types.py", "code/metalens_phase_anim.py", "code/metalens_ideal_pb.py"],

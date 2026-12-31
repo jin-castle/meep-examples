@@ -110,5 +110,9 @@
   "32": {
     "ko": "상단 TiN 히터 위상 제어로 동작하는 열광학 마하-젠더 광스위치",
     "en": "Thermo-optic Mach-Zehnder switch steered by a TiN phase heater"
+  },
+  "33": {
+    "ko": "공진 파장만 골라 상단 Drop 버스로 빼내는 220 nm SOI 마이크로링 Add-Drop 필터",
+    "en": "220 nm SOI microring add-drop filter routing resonant wavelengths to the Drop bus"
   }
 }

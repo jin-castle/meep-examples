@@ -141,3 +141,8 @@
   note: "gdsfactory로 생성한 다층 .gds 도면(1×2 MMI 두 개, L_arm = 12 µm 간섭 팔)을 그대로 불러와 계산한 3D Meep 중앙 단면(z = 0) 시간영역 전기장 Re(Ey)입니다. 상단(Δφ = 0)은 동위상 재결합으로 91.6%가 통과하고, 하단(Δφ = π)은 역위상 상쇄 간섭으로 0.92%만 남아 20.0 dB 소광비를 냅니다."
   label_en: "A 1550 nm wave pulse traversing a gdsfactory .gds 3D 220 nm SOI thermo-optic MZI switch in the ON state (Δφ = 0) vs. OFF state (Δφ = π)"
   note_en: "Time-domain 3D Meep mid-plane (z = 0) electric field Re(Ey) simulated directly from multi-layer soi_mzi_switch.gds polygons (two 1×2 MMIs, L_arm = 12 µm). In the ON state (top, Δφ = 0) in-phase arms recombine at 91.6% guided output; in the OFF state (bottom, Δφ = π) out-of-phase arms cancel to 0.92% (20.0 dB extinction)."
+"33":
+  label: "gdsfactory 도면(.gds)에서 불러온 3D 220 nm SOI 마이크로링 Add-Drop 필터(공진 파장 1542.5 nm Drop 분기 대 비공진 파장 1551.1 nm Through 통과)"
+  note: "gdsfactory로 생성한 4-포트 soi_microring_add_drop.gds 도면(R = 3.60 µm, L_x = 5.50 µm, gap = 135 nm)의 3D Meep 중앙 단면(z = 0) 시간영역 전기장 Re(Ey)입니다. 좌측 공진 파장에서는 링 공진이 증폭되어 91.4%가 상단 왼쪽 Drop 포트(-x)로 빠져나가고, 우측 비공진 파장(+FSR/2)에서는 96.5%가 하단 Through 포트로 직진합니다."
+  label_en: "3D 220 nm SOI microring add-drop filter (.gds) routing on-resonance light (1542.5 nm) to the Drop port vs. passing off-resonance light (1551.1 nm) to Through"
+  note_en: "Time-domain 3D Meep mid-plane (z = 0) electric field Re(Ey) simulated directly from 4-port soi_microring_add_drop.gds polygons (R = 3.60 µm, L_x = 5.50 µm, gap = 135 nm). On resonance (left), cavity buildup routes 91.4% backward (-x) out top-left Drop port o3 while extinguishing Through; off resonance (right, +FSR/2), 96.5% bypasses straight to Through port o2."

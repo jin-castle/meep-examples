@@ -239,6 +239,28 @@
         "search": "32 silicon photonics SOI Mach-Zehnder interferometer MZI thermo-optic switch TiN heater phase shift extinction ratio GDSII gdsfactory gdstk",
         "alt": "Concept diagram of a 220 nm SOI thermo-optic Mach-Zehnder interferometer switch with an upper TiN heater arm and two MMI couplers"
       }
+    },
+    {
+      "id": "33",
+      "number": "33",
+      "slug": "soi-microring-add-drop-gds",
+      "track": "waveguide",
+      "level": "intermediate",
+      "image": "33",
+      "ko": {
+        "kicker": "33 · 실리콘 포토닉스 GDSII",
+        "title": "마이크로링 Add-Drop 필터는 여러 파장 중 원하는 파장 하나만 어떻게 골라낼까요?",
+        "summary": "gdsfactory로 4-포트 220 nm SOI 마이크로링 Add-Drop 파장 필터(.gds)를 설계하고, 3D Meep에서 버스-링 결합 간격(gap)에 따른 임계 결합, FSR, 품질 계수(Q)를 검증합니다.",
+        "search": "33 silicon photonics SOI microring racetrack add-drop filter critical coupling FSR quality factor Q WDM GDSII gdsfactory gdstk 마이크로링 공진기 파장 필터 임계결합",
+        "alt": "입력·Through 하단 버스와 Drop·Add 상단 버스 사이에 결합된 220 nm SOI 마이크로링 Add-Drop 파장 필터 개념도"
+      },
+      "en": {
+        "kicker": "33 · Silicon photonics GDSII",
+        "title": "How does a 220 nm SOI microring add-drop filter pluck one resonant wavelength off a bus?",
+        "summary": "Author a 4-port 220 nm SOI microring add-drop filter (.gds) in gdsfactory, and sweep bus-to-ring coupling gap in multi-core 3D Meep to measure critical coupling, FSR, and loaded Q.",
+        "search": "33 silicon photonics SOI microring racetrack add-drop filter critical coupling FSR quality factor Q WDM GDSII gdsfactory gdstk",
+        "alt": "Concept diagram of a 220 nm SOI 4-port microring add-drop wavelength filter coupled between bottom input/through and top drop/add silicon buses"
+      }
     }
   ],
   "paths": [

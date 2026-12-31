@@ -298,5 +298,17 @@
       "question": "Compare the 1550 nm guided output (%) at Δφ = 0 (ON), 0.50π (quadrature), and 1.00π (OFF), and verify the ON/OFF extinction ratio (dB) and equivalent 120 µm TiN heater temperature rise.",
       "answer": "At 1550 nm, guided output moves from 91.56% at Δφ = 0 to 41.20% at 0.50π and 0.92% at 1.00π, yielding an ON/OFF extinction ratio of 20.0 dB at an equivalent 120 µm TiN heater temperature rise of +33.5 K."
     }
+  },
+  "33": {
+    "ko": {
+      "title": "결합 간격(gap)에 따른 통과 선폭(FWHM), 품질 계수(Q), FSR 읽기",
+      "question": "표와 스펙트럼에서 파운드리 안전 설계(gap = 135 nm)와 협대역 설계(gap = 155 nm)의 선폭(FWHM), 부하 품질 계수(Q), 그리고 인접 공진 채널 간격(FSR)을 비교하세요.",
+      "answer": "gap = 135 nm(soi_microring_add_drop.gds)에서는 공진 파장 1542.47 nm에서 Drop 피크 91.44%, Through 잔류 0.40%(24.0 dB 소광), 선폭 FWHM = 2.35 nm, Q = 658을 얻습니다. gap = 155 nm로 넓히면 선폭이 1.85 nm로 좁아지며 Q = 834로 높아지고, 평균 공진 채널 간격은 FSR = 17.29 nm(군굴절률 n_g = 3.960 이론치 18.05 nm)입니다."
+    },
+    "en": {
+      "title": "Compare FWHM, loaded Q, and FSR across foundry-safe coupling gaps",
+      "question": "From the 3D gap-sweep table and C-band comb spectrum, compare channel linewidth (FWHM), loaded Q, and Free Spectral Range (FSR) between gap = 135 nm and gap = 155 nm.",
+      "answer": "At gap = 135 nm (soi_microring_add_drop.gds), the 1542.47 nm resonance reaches 91.44% Drop power and 0.40% Through residual (24.0 dB extinction) with FWHM = 2.35 nm and Q = 658. Widening the gap to 155 nm narrows FWHM to 1.85 nm (raising Q to 834), while mean channel spacing across 1500–1600 nm is FSR = 17.29 nm (matching 3D group-index theory 18.05 nm)."
+    }
   }
 }
