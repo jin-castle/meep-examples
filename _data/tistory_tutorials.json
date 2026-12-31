@@ -172,5 +172,11 @@
     "track": "Track 6 · 04",
     "title": "220 nm SOI Mach-Zehnder Switch in Meep and gdsfactory: Thermo-Optic Phase Switching in GDSII",
     "url": "https://materialagenteer.tistory.com/entry/220-nm-SOI-Mach-Zehnder-Switch-in-Meep-and-gdsfactory-Thermo-Optic-Phase-Switching-in-GDSII"
+  },
+  {
+    "route": "/soi-microring-add-drop-gds/",
+    "track": "Track 6 · 05",
+    "title": "220 nm SOI Microring Add-Drop Filter in Meep and gdsfactory: Critical Coupling, FSR, and Q in GDSII",
+    "url": "https://materialagenteer.tistory.com/entry/220-nm-SOI-Microring-Add-Drop-Filter-in-Meep-and-gdsfactory-Critical-Coupling-FSR-and-Q-in-GDSII"
   }
 ]
