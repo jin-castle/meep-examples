@@ -1,6 +1,6 @@
 # meep-examples
 
-Meep (FDTD) 공식 예제 해설 시리즈 — 입문자용. 사이트: https://jin-castle.github.io/meep-examples/ · 영문 블로그 시리즈 (28편): https://materialagenteer.tistory.com/category/Open-Source%20Simulations
+Meep (FDTD) 공식 예제 해설 시리즈 — 입문자용. 사이트: https://jin-castle.github.io/meep-examples/ · 영문 블로그 시리즈 (29편): https://materialagenteer.tistory.com/category/Open-Source%20Simulations
 
 A beginner-friendly walkthrough of the official [Meep](https://meep.readthedocs.io/) examples, ordered like a 10-week applied-electromagnetics course (post number = week − 1; weeks 2–10 → posts 01–09), followed by season 2 (posts 10–16: the journey of a point source, from a mirror to light extraction and the far field).
 Full Korean and English editions, with shared scientific results and English code comments. Published numerical results retain their execution records; new lessons can reuse those saved runs with explicit source hashes. The current catalog has 28 numbered examples and two topic pages. Numbers reserved by earlier posts are retained.
@@ -48,7 +48,7 @@ Full Korean and English editions, with shared scientific results and English cod
 
 17/18/19/20/21/25/26/27 use the same seven-step bilingual lesson structure, four illustration variants and pauseable, reduced-motion-aware intro loops. Their intros are explicitly labelled analytic concept animations; saved Meep plots and JSON/NPZ files remain separate.
 
-## English Tutorial Blog Series (Track 1–6 · 28 Tutorials)
+## English Tutorial Blog Series (Track 1–6 · 29 Tutorials)
 
 Step-by-step English walkthroughs with top time-domain wave animations (GIFs), simulation layout schematics, standalone Meep 1.33.0 Python scripts, and verified benchmark charts are published on [Material Agenteer — Open-Source Simulations](https://materialagenteer.tistory.com/category/Open-Source%20Simulations):
 
@@ -82,6 +82,7 @@ Step-by-step English walkthroughs with top time-domain wave animations (GIFs), s
 | **Track 6 · 01** | [220 nm SOI S-Bend in Meep and gdsfactory: From GDSII Layout to 3D S-Parameters](https://materialagenteer.tistory.com/entry/220-nm-SOI-S-Bend-in-Meep-and-gdsfactory-From-GDSII-Layout-to-3D-S-Parameters) | `#29` · `code/soi_sbend_gds.py` · `assets/gds/soi_sbend.gds` |
 | **Track 6 · 02** | [220 nm SOI Directional Coupler in Meep and gdsfactory: Design a 50:50 Splitter in GDSII](https://materialagenteer.tistory.com/entry/220-nm-SOI-Directional-Coupler-in-Meep-and-gdsfactory-Design-a-5050-Splitter-in-GDSII) | `#30` · `code/soi_directional_coupler_gds.py` · `assets/gds/soi_directional_coupler_5050.gds` |
 | **Track 6 · 03** | [220 nm SOI 1x2 MMI Splitter in Meep and gdsfactory: Wideband 50:50 Splitting in GDSII](https://materialagenteer.tistory.com/entry/220-nm-SOI-1x2-MMI-Splitter-in-Meep-and-gdsfactory-Wideband-5050-Splitting-in-GDSII) | `#31` · `code/soi_mmi1x2_gds.py` · `assets/gds/soi_mmi1x2_5050.gds` |
+| **Track 6 · 04** | [220 nm SOI Mach-Zehnder Switch in Meep and gdsfactory: Thermo-Optic Phase Switching in GDSII](https://materialagenteer.tistory.com/entry/220-nm-SOI-Mach-Zehnder-Switch-in-Meep-and-gdsfactory-Thermo-Optic-Phase-Switching-in-GDSII) | `#32` · `code/soi_mzi_switch_gds.py` · `assets/gds/soi_mzi_switch.gds` |
 
 ## Beam Lab
 
