@@ -219,6 +219,26 @@
         "search": "31 silicon photonics SOI 1x2 MMI multimode interference splitter self-imaging wideband 50:50 GDSII gdsfactory gdstk",
         "alt": "Concept diagram of a 220 nm SOI 1×2 MMI splitter dividing input light into two symmetric self-imaged output arms"
       }
+    },
+    {
+      "part": "32",
+      "slug": "soi-mzi-switch-gds",
+      "category": "guide",
+      "name": "220 nm SOI MZI thermo-optic switch & GDSII",
+      "ko": {
+        "kicker": "32 · 실리콘 포토닉스 GDSII",
+        "title": "마하-젠더 간섭계(MZI)의 한쪽 팔만 데우면 어떻게 빛을 껐다 켤 수 있을까요?",
+        "summary": "검증된 1×2 MMI 분배기·결합기와 S-Bend, TiN 열광학 히터를 gdsfactory로 묶어 220 nm SOI 마하-젠더 광스위치(.gds)를 만들고, 3D Meep에서 0~2π 위상 스위칭과 소광비를 확인합니다.",
+        "search": "32 silicon photonics SOI Mach-Zehnder interferometer MZI thermo-optic switch TiN heater phase shift extinction ratio GDSII gdsfactory gdstk 마하젠더 간섭계 열광학 스위치",
+        "alt": "1×2 MMI 분배기, TiN 열광학 히터가 달린 상단 팔, 기준 하단 팔, 2×1 MMI 결합기로 구성된 220 nm SOI 마하-젠더 광스위치 개념도"
+      },
+      "en": {
+        "kicker": "32 · Silicon photonics GDSII",
+        "title": "How does heating one arm of a 220 nm SOI Mach-Zehnder switch turn light ON and OFF?",
+        "summary": "Combine two 1×2 MMI splitters, DRC-clean S-bends, and a TiN thermo-optic phase heater into a 220 nm SOI MZI switch (.gds) in gdsfactory, and sweep 0–2π switching and C-band extinction in 3D Meep.",
+        "search": "32 silicon photonics SOI Mach-Zehnder interferometer MZI thermo-optic switch TiN heater phase shift extinction ratio GDSII gdsfactory gdstk",
+        "alt": "Concept diagram of a 220 nm SOI thermo-optic Mach-Zehnder interferometer switch with an upper TiN heater arm and two MMI couplers"
+      }
     }
   ],
   "paths": [

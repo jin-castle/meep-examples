@@ -136,3 +136,8 @@
   note: "gdsfactory로 생성한 .gds 도면(폭 2.50 µm, 테이퍼 1.00 µm, 두께 0.22 µm)을 그대로 불러와 계산한 3D Meep 중앙 단면(z = 0) 시간영역 전기장 Re(Ey)입니다. L_mmi = 5.5 µm(왼쪽)는 두 출력 테이퍼로 49.0%씩 균등 분배되고, L_mmi = 11.5 µm(오른쪽)는 중앙 250 nm 틈새로 다시 모여 산란됩니다."
   label_en: "A 1550 nm wave pulse entering two gdsfactory .gds 3D 220 nm SOI 1×2 MMI splitters (2-fold focus L_mmi = 5.5 µm vs. center re-focus L_mmi = 11.5 µm)"
   note_en: "Time-domain 3D Meep mid-plane (z = 0) electric field Re(Ey) simulated directly from gdsfactory .gds polygons (2.50 µm MMI width, 1.00 µm tapers, 0.22 µm thickness). At L_mmi = 5.5 µm (left) two self-images exit cleanly at 49.0% per arm; at L_mmi = 11.5 µm (right) the wave re-focuses onto the central 250 nm gap."
+"32":
+  label: "gdsfactory 도면(.gds)에서 불러온 3D 220 nm SOI 열광학 MZI 광스위치(ON 상태 Δφ = 0 대 OFF 차단 상태 Δφ = π)를 지나는 1550 nm 파동 펄스"
+  note: "gdsfactory로 생성한 다층 .gds 도면(1×2 MMI 두 개, L_arm = 12 µm 간섭 팔)을 그대로 불러와 계산한 3D Meep 중앙 단면(z = 0) 시간영역 전기장 Re(Ey)입니다. 상단(Δφ = 0)은 동위상 재결합으로 91.6%가 통과하고, 하단(Δφ = π)은 역위상 상쇄 간섭으로 0.92%만 남아 20.0 dB 소광비를 냅니다."
+  label_en: "A 1550 nm wave pulse traversing a gdsfactory .gds 3D 220 nm SOI thermo-optic MZI switch in the ON state (Δφ = 0) vs. OFF state (Δφ = π)"
+  note_en: "Time-domain 3D Meep mid-plane (z = 0) electric field Re(Ey) simulated directly from multi-layer soi_mzi_switch.gds polygons (two 1×2 MMIs, L_arm = 12 µm). In the ON state (top, Δφ = 0) in-phase arms recombine at 91.6% guided output; in the OFF state (bottom, Δφ = π) out-of-phase arms cancel to 0.92% (20.0 dB extinction)."

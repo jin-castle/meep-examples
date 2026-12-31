@@ -286,5 +286,17 @@
       "question": "Compare the 1550 nm total guided transmission (%) at L_mmi = 5.5 µm versus 11.5 µm, and compare the 1500–1600 nm per-port output swing of this 1×2 MMI against Chapter 30's directional coupler (L_c = 9.7 µm).",
       "answer": "At 1550 nm, total guided power drops from 97.94% (48.97% per arm) at the two-fold focus L_mmi = 5.5 µm down to 15.84% at 11.5 µm where the wave re-focuses onto the central 250 nm gap. Across 1500–1600 nm, the directional coupler swings from 36.8% to 65.5%, whereas each 1×2 MMI arm stays flat between 47.7% and 49.3%."
     }
+  },
+  "32": {
+    "ko": {
+      "title": "열광학 MZI 스위치의 ON/OFF 소광비와 120 µm 히터 온도 읽기",
+      "question": "표에서 Δφ = 0(ON), 0.50π(직교 바이어스), 1.00π(OFF)의 1550 nm 가이드 출력(%)을 비교해 소광비(dB)와 표준 120 µm TiN 히터 환산 온도 상승폭(ΔT_π)을 확인하세요.",
+      "answer": "1550 nm 가이드 출력은 Δφ = 0에서 91.56%, 0.50π에서 41.20%, 1.00π에서 0.92%입니다. ON 대비 OFF 소광비는 10 log10(91.56 / 0.92) ≈ 20.0 dB이며, 120 µm TiN 히터 기준 필요한 온도 상승폭은 +33.5 K입니다."
+    },
+    "en": {
+      "title": "Read ON/OFF extinction ratio and 120 µm heater ΔT_π from the 3D phase sweep",
+      "question": "Compare the 1550 nm guided output (%) at Δφ = 0 (ON), 0.50π (quadrature), and 1.00π (OFF), and verify the ON/OFF extinction ratio (dB) and equivalent 120 µm TiN heater temperature rise.",
+      "answer": "At 1550 nm, guided output moves from 91.56% at Δφ = 0 to 41.20% at 0.50π and 0.92% at 1.00π, yielding an ON/OFF extinction ratio of 20.0 dB at an equivalent 120 µm TiN heater temperature rise of +33.5 K."
+    }
   }
 }

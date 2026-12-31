@@ -3,7 +3,7 @@
 Meep (FDTD) 공식 예제 해설 시리즈 — 입문자용. 사이트: https://jin-castle.github.io/meep-examples/ · 영문 블로그 시리즈 (28편): https://materialagenteer.tistory.com/category/Open-Source%20Simulations
 
 A beginner-friendly walkthrough of the official [Meep](https://meep.readthedocs.io/) examples, ordered like a 10-week applied-electromagnetics course (post number = week − 1; weeks 2–10 → posts 01–09), followed by season 2 (posts 10–16: the journey of a point source, from a mirror to light extraction and the far field).
-Full Korean and English editions, with shared scientific results and English code comments. Published numerical results retain their execution records; new lessons can reuse those saved runs with explicit source hashes. The current catalog has 27 numbered examples and two topic pages. Numbers reserved by earlier posts are retained.
+Full Korean and English editions, with shared scientific results and English code comments. Published numerical results retain their execution records; new lessons can reuse those saved runs with explicit source hashes. The current catalog has 28 numbered examples and two topic pages. Numbers reserved by earlier posts are retained.
 
 | # | Post | Script | Key numbers (Meep 1.33.0) |
 |---|------|--------|---------------------------|
@@ -34,6 +34,7 @@ Full Korean and English editions, with shared scientific results and English cod
 | 29 | 220 nm SOI S-Bend와 GDSII 라운드트립 — gdsfactory 5-레이어 `.gds`, Meep 2D/3D · JAX `fdtdx` 교차검증 | `code/soi_sbend_gds.py`, `code/soi_sbend_fdtdx.py` | L = 8 µm (`soi_sbend.gds`, R_min = 6.67 µm): 2D IL 0.0060 dB, 3D Meep IL 0.0012 dB (RL 41.6 dB); L = 2 µm: 3D Meep 1.469 dB vs fdtdx 1.645 dB; port-truncated facet RL 10.98 dB |
 | 30 | 220 nm SOI 방향성 결합기와 GDSII — gdsfactory 4-포트 `.gds` (`gap = 150 nm`), 3D `50:50` 분기 및 S-Bend 사전 결합 | `code/soi_directional_coupler_gds.py` | L_c = 9.7 µm (`soi_directional_coupler_5050.gds`, R_min = 7.67 µm): 3D Through 49.53% / Cross 49.55% (EL 0.040 dB); L_c = 0 µm S-bend pre-coupling 2.41%; L_c = 22.0 µm full crossover 98.97% |
 | 31 | 220 nm SOI 1×2 MMI 분배기와 GDSII — gdsfactory 테이퍼·팬아웃 `.gds` (`W_mmi = 2.50 µm`), 3D 자기결상 및 C-band 평탄도 | `code/soi_mmi1x2_gds.py` | L_mmi = 5.5 µm (`soi_mmi1x2_5050.gds`, R_min = 6.31 µm): 3D o2 48.97% / o3 48.97% (EL 0.090 dB, 1500–1600 nm flat 47.7–49.3%); L_mmi = 11.5 µm center re-focus dip 15.84% |
+| 32 | 220 nm SOI 열광학 MZI 스위치와 GDSII — gdsfactory 다층 `.gds` (`1×2` MMI + `TiN` 히터 팔), 3D `0–2π` 스위칭 및 광대역 소광비 | `code/soi_mzi_switch_gds.py` | `soi_mzi_switch.gds` (R_min = 5.44 µm): 3D ON (Δφ=0) 91.56% (IL 0.383 dB) -> OFF (Δφ=π, +33.5 K on 120 µm) 0.92% (ER 20.0 dB, C-band ON 86.1–93.0%) |
 | topic | Metalens 위상 지도와 PB 위상 — 이상적 렌즈 위상, 2π 접기, 격자 샘플링 (`/metalens/`) | `code/metalens_*.py` (numpy, no Meep) | 1D scalar check: sampled PB phase focuses with FWHM 499 nm vs 493 nm for the continuous ideal phase (peak 0.95); the opposite circular polarization diverges |
 
 ## Learning routes

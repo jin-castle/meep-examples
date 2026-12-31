@@ -106,5 +106,9 @@
   "31": {
     "ko": "다중모드 간섭(MMI) 자기결상을 이용한 광대역 1×2 분배",
     "en": "Wideband 1×2 splitting via multimode self-imaging"
+  },
+  "32": {
+    "ko": "상단 TiN 히터 위상 제어로 동작하는 열광학 마하-젠더 광스위치",
+    "en": "Thermo-optic Mach-Zehnder switch steered by a TiN phase heater"
   }
 }

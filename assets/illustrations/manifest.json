@@ -1448,7 +1448,59 @@
       "generationMethod": "Procedural Matplotlib orthographic scientific schematic",
       "generationPrompt": "3-port 220 nm SOI GDSII 1x2 multimode interference (MMI) splitter with adiabatic tapers and two-fold self-imaging output monitor planes; explanatory concept schematic.",
       "review": "Geometry, labels and light/dark variants inspected; explanatory concept only."
+    },
+    {
+      "file": "32.ko.light.png",
+      "chapter": "32",
+      "locale": "ko",
+      "theme": "light",
+      "width": 1620,
+      "height": 972,
+      "bytes": 105406,
+      "sha256": "3acdbc0d4db9efaa52217769bfbfbad54ee50093015526fd088c171607b3a109",
+      "generationMethod": "Procedural Matplotlib orthographic scientific schematic",
+      "generationPrompt": "220 nm SOI GDSII thermo-optic Mach-Zehnder interferometer (MZI) switch combining 1x2 MMI splitters and a TiN phase heater over the upper silicon arm; explanatory concept schematic.",
+      "review": "Geometry, labels and light/dark variants inspected; explanatory concept only."
+    },
+    {
+      "file": "32.ko.dark.png",
+      "chapter": "32",
+      "locale": "ko",
+      "theme": "dark",
+      "width": 1620,
+      "height": 972,
+      "bytes": 111462,
+      "sha256": "c07b68ee4c7c6a7c1cc9382ddb714632defec072117503a558649f8d7a620444",
+      "generationMethod": "Procedural Matplotlib orthographic scientific schematic",
+      "generationPrompt": "220 nm SOI GDSII thermo-optic Mach-Zehnder interferometer (MZI) switch combining 1x2 MMI splitters and a TiN phase heater over the upper silicon arm; explanatory concept schematic.",
+      "review": "Geometry, labels and light/dark variants inspected; explanatory concept only."
+    },
+    {
+      "file": "32.en.light.png",
+      "chapter": "32",
+      "locale": "en",
+      "theme": "light",
+      "width": 1620,
+      "height": 972,
+      "bytes": 108430,
+      "sha256": "2ad1e96bf00780fad65bec1dd1394860aaf958b0752e38ffa6f3fb2bdabeee81",
+      "generationMethod": "Procedural Matplotlib orthographic scientific schematic",
+      "generationPrompt": "220 nm SOI GDSII thermo-optic Mach-Zehnder interferometer (MZI) switch combining 1x2 MMI splitters and a TiN phase heater over the upper silicon arm; explanatory concept schematic.",
+      "review": "Geometry, labels and light/dark variants inspected; explanatory concept only."
+    },
+    {
+      "file": "32.en.dark.png",
+      "chapter": "32",
+      "locale": "en",
+      "theme": "dark",
+      "width": 1620,
+      "height": 972,
+      "bytes": 114644,
+      "sha256": "c9ea287c30aea184bc0b7126ef5ae24ee9a9a0ade27a5f4c6c95f6717068c879",
+      "generationMethod": "Procedural Matplotlib orthographic scientific schematic",
+      "generationPrompt": "220 nm SOI GDSII thermo-optic Mach-Zehnder interferometer (MZI) switch combining 1x2 MMI splitters and a TiN phase heater over the upper silicon arm; explanatory concept schematic.",
+      "review": "Geometry, labels and light/dark variants inspected; explanatory concept only."
     }
   ],
-  "updatedAt": "2026-12-30"
+  "updatedAt": "2026-12-31"
 }
