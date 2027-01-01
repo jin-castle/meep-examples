@@ -178,5 +178,11 @@
     "track": "Track 6 · 05",
     "title": "220 nm SOI Microring Add-Drop Filter in Meep and gdsfactory: Critical Coupling, FSR, and Q in GDSII",
     "url": "https://materialagenteer.tistory.com/entry/220-nm-SOI-Microring-Add-Drop-Filter-in-Meep-and-gdsfactory-Critical-Coupling-FSR-and-Q-in-GDSII"
+  },
+  {
+    "route": "/soi-wdm-switch-filter-pic-gds/",
+    "track": "Track 6 · 06",
+    "title": "Full-Circuit 220 nm SOI WDM Switch-Filter PIC in Meep and gdsfactory: 3D FDTD Simulation of a Multi-Component GDSII Circuit",
+    "url": "https://materialagenteer.tistory.com/entry/Full-Circuit-220-nm-SOI-WDM-Switch-Filter-PIC-in-Meep-and-gdsfactory-3D-FDTD-Simulation-of-a-Multi-Component-GDSII-Circuit"
   }
 ]
