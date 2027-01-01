@@ -458,6 +458,18 @@
     "contribution": {"ko": "gdsfactory 4-포트 220 nm SOI 마이크로링 Add-Drop 파장 필터 GDSII 도면(soi_microring_add_drop.gds) 제작, 멀티코어 MPICH 3D Meep 1.33.0 버스-링 결합 간격(gap) 스윕, 역방향(-x) Drop 포트 기준 보정, 1500~1600 nm C-band 다채널 공진 스펙트럼(임계 결합·FSR·품질 계수 Q), 공진 대 비공진 3D 파동 비교 및 Colab 노트북을 새로 작성했습니다.", "en": "Newly authored a 4-port gdsfactory 220 nm SOI microring add-drop filter GDSII layout (soi_microring_add_drop.gds), multi-core MPICH 3D Meep 1.33.0 bus-to-ring coupling-gap sweep, direction-matched backward (-x) Drop-port calibration, 1500–1600 nm C-band resonant comb spectra (critical coupling, FSR, loaded Q), on- vs. off-resonance 3D wave visualizations, and a Colab notebook."}
   },
   {
+    "id": "34", "part": 34, "url": "/soi-wdm-switch-filter-pic-gds/",
+    "title": {"ko": "220 nm SOI 다중 소자 WDM 스위치-필터 광집적회로(PIC) 전체 3D FDTD 시뮬레이션", "en": "Full-circuit 3D FDTD simulation of a 220 nm SOI WDM switch-filter photonic integrated circuit"},
+    "files": ["code/soi_wdm_switch_filter_pic_gds.py", "assets/gds/soi_wdm_switch_filter_pic.gds", "notebooks/Track6_06_SOI_WDM_Switch_Filter_PIC_GDS.ipynb"],
+    "references": [
+      {"label": "Meep · GDSII Import", "url": "https://meep.readthedocs.io/en/latest/Python_Tutorials/GDS_Import/"},
+      {"label": "Meep · ring.py", "url": "https://github.com/NanoComp/meep/blob/master/python/examples/ring.py"},
+      {"label": "Meep · Mode Decomposition", "url": "https://meep.readthedocs.io/en/latest/Python_Tutorials/Mode_Decomposition/"},
+      {"label": "gdsfactory · photonics layout framework", "url": "https://gdsfactory.github.io/gdsfactory/"}
+    ],
+    "contribution": {"ko": "1×2/2×1 MMI 분배기·결합기, 파운드리 DRC 안전 S-Bend, 열광학 MZI 게이트 스위치, TiN 파장 가변 4-포트 마이크로링 Add-Drop 필터를 하나의 다중 소자 220 nm SOI 광집적회로 GDSII 도면(soi_wdm_switch_filter_pic.gds)으로 통합 제작하고, 멀티코어 MPICH 3D Meep 1.33.0에서 이중 히터 상태(채널 Drop 분기·열광학 파장 시프트 및 채널 스왑·광대역 MZI 게이트 OFF 차단)에 대한 전체 회로 1500~1600 nm C-band 3D 스펙트럼, 단간 전달 수지 검산, 전체 칩 3D 파동 전파 및 Colab 노트북을 새로 작성했습니다.", "en": "Newly authored a unified multi-component 220 nm SOI WDM switch-filter photonic integrated circuit GDSII mask (soi_wdm_switch_filter_pic.gds integrating 1×2/2×1 MMIs, DRC-clean S-bends, a thermo-optic MZI gate switch, and a tunable 4-port microring add-drop filter), multi-core MPICH 3D Meep 1.33.0 end-to-end full-circuit dual-heater reconfiguration sweeps across 1500–1600 nm, inter-stage link budget verification, full-chip 3D wave visualizations, and a Colab notebook."}
+  },
+  {
     "id": "metalens", "url": "/metalens/",
     "title": {"ko": "메타렌즈 위상과 PB 위상", "en": "Metalens phase maps and PB phase"},
     "files": ["code/metalens_edge_patterns.py", "code/metalens_radius_layout.py", "code/metalens_three_types.py", "code/metalens_phase_anim.py", "code/metalens_ideal_pb.py"],

@@ -241,12 +241,10 @@
       }
     },
     {
-      "id": "33",
-      "number": "33",
+      "part": "33",
       "slug": "soi-microring-add-drop-gds",
-      "track": "waveguide",
-      "level": "intermediate",
-      "image": "33",
+      "category": "guide",
+      "name": "220 nm SOI microring add-drop filter & GDSII",
       "ko": {
         "kicker": "33 · 실리콘 포토닉스 GDSII",
         "title": "마이크로링 Add-Drop 필터는 여러 파장 중 원하는 파장 하나만 어떻게 골라낼까요?",
@@ -260,6 +258,26 @@
         "summary": "Author a 4-port 220 nm SOI microring add-drop filter (.gds) in gdsfactory, and sweep bus-to-ring coupling gap in multi-core 3D Meep to measure critical coupling, FSR, and loaded Q.",
         "search": "33 silicon photonics SOI microring racetrack add-drop filter critical coupling FSR quality factor Q WDM GDSII gdsfactory gdstk",
         "alt": "Concept diagram of a 220 nm SOI 4-port microring add-drop wavelength filter coupled between bottom input/through and top drop/add silicon buses"
+      }
+    },
+    {
+      "part": "34",
+      "slug": "soi-wdm-switch-filter-pic-gds",
+      "category": "guide",
+      "name": "Full-circuit 220 nm SOI WDM switch-filter PIC & GDSII",
+      "ko": {
+        "kicker": "34 · 실리콘 포토닉스 전체 회로 GDSII",
+        "title": "개별 광소자 다섯 개를 하나의 칩 회로(.gds)로 이어 붙이면 빛은 어떻게 흐르고 재구성될까요?",
+        "summary": "검증된 1×2 MMI, S-Bend, 열광학 MZI 스위치, 파장 가변 마이크로링 Add-Drop 필터를 하나의 다중 소자 220 nm SOI 회로(.gds)로 통합해 3D Meep에서 엔드투엔드 채널 라우팅과 게이트 소광을 시뮬레이션합니다.",
+        "search": "34 silicon photonics SOI full circuit PIC WDM ROADM switch filter MZI MMI S-bend microring add-drop thermo-optic 3D FDTD GDSII gdsfactory gdstk 광집적회로 전체회로",
+        "alt": "1×2 MMI 기반 열광학 MZI 게이트 스위치, 인터커넥트 S-Bend, TiN 파장 가변 마이크로링 Add-Drop 필터가 한 칩에 연결된 220 nm SOI WDM 광집적회로 개념도"
+      },
+      "en": {
+        "kicker": "34 · Full-circuit silicon photonics GDSII",
+        "title": "How do five silicon photonics building blocks behave when wired into one 3D GDSII circuit?",
+        "summary": "Assemble verified 1×2 MMIs, S-bends, a thermo-optic MZI gate switch, and a tunable microring add-drop filter into one unified 220 nm SOI PIC (.gds) and simulate end-to-end 3D WDM routing and gating in Meep.",
+        "search": "34 silicon photonics SOI full circuit PIC WDM ROADM switch filter MZI MMI S-bend microring add-drop thermo-optic 3D FDTD GDSII gdsfactory gdstk",
+        "alt": "Concept diagram of a full-circuit 220 nm SOI WDM switch-filter photonic integrated circuit combining a thermo-optic MMI-MZI gate, an S-bend interconnect, and a tunable 4-port microring add-drop filter"
       }
     }
   ],

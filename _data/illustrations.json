@@ -114,5 +114,9 @@
   "33": {
     "ko": "공진 파장만 골라 상단 Drop 버스로 빼내는 220 nm SOI 마이크로링 Add-Drop 필터",
     "en": "220 nm SOI microring add-drop filter routing resonant wavelengths to the Drop bus"
+  },
+  "34": {
+    "ko": "열광학 MZI 게이트 스위치·S-Bend·가변 마이크로링 필터를 통합한 220 nm SOI WDM 광집적회로(PIC)",
+    "en": "Full-circuit 220 nm SOI WDM switch-filter PIC combining a thermo-optic MZI, S-bends, and a tunable microring"
   }
 }

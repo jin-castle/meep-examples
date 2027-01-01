@@ -310,5 +310,17 @@
       "question": "From the 3D gap-sweep table and C-band comb spectrum, compare channel linewidth (FWHM), loaded Q, and Free Spectral Range (FSR) between gap = 135 nm and gap = 155 nm.",
       "answer": "At gap = 135 nm (soi_microring_add_drop.gds), the 1542.47 nm resonance reaches 91.44% Drop power and 0.40% Through residual (24.0 dB extinction) with FWHM = 2.35 nm and Q = 658. Widening the gap to 155 nm narrows FWHM to 1.85 nm (raising Q to 834), while mean channel spacing across 1500–1600 nm is FSR = 17.29 nm (matching 3D group-index theory 18.05 nm)."
     }
+  },
+  "34": {
+    "ko": {
+      "title": "단간 링크 버짓 검산 및 듀얼 히터 채널 스왑·셔터 동작 읽기",
+      "question": "전체 회로 표에서 (1) 기본 상태(게이트 ON, 링 0 K)의 1+2단 전달률(m_mid)과 최종 Drop 전달률(o3), (2) 히터 2를 1.0π(+123 K) 가열했을 때 채널 A·B의 경로 변화, (3) 히터 1을 1.0π로 켰을 때의 게이트 소광비를 정리하세요.",
+      "answer": "(1) 기본 상태에서 1+2단 전달률 m_mid = 93.18%와 3단 링 국소 추출 효율 91.25%가 결합되어 채널 A(1552.08 nm)의 84.76%가 Drop o3로 전달됩니다(Q = 601, FSR = 16.92 nm). (2) 링 히터를 1.0π(+123 K, +FSR/2) 가열하면 채널 A는 Through o2(88.08%)로 우회하고 채널 B(1561.68 nm)가 Drop o3(83.01%)로 포획됩니다. (3) 1단 MZI 히터를 π 가열하면 전 포트가 0.41% 이하(23.1 dB 소광)로 차단됩니다."
+    },
+    "en": {
+      "title": "Verify the 3D PIC link budget, +FSR/2 channel swap, and MZI gate extinction",
+      "question": "From the full-circuit 3D table, summarize (1) Stage 1+2 delivery (m_mid) vs. end-to-end Drop power (o3) at 0 K, (2) how Channel A and Channel B swap ports at Δφ_ring = 1.0π (+123 K), and (3) broadband extinction when Stage 1 MZI switches to Δφ_MZI = 1.0π.",
+      "answer": "(1) At 0 K, Stage 1+2 deliver m_mid = 93.18% into the ring bus and Stage 3 extracts 91.25% locally, yielding 84.76% end-to-end Drop power at Channel A (1552.08 nm, Q = 601, FSR = 16.92 nm). (2) Heating the ring by 1.0π (+123 K, +FSR/2) routes Channel A to Through o2 (88.08%) while capturing Channel B (1561.68 nm) onto Drop o3 (83.01%). (3) Driving Stage 1 MZI to π suppresses Drop o3 to 0.41% (23.1 dB extinction) across the C-band."
+    }
   }
 }

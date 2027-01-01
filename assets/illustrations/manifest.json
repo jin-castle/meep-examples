@@ -3,8 +3,8 @@
   "tool": "Built-in imagegen for existing generated illustrations; procedural Matplotlib curriculum diagrams. See per-asset records.",
   "purpose": "Explanatory concept illustrations, not numerical simulation results",
   "variantContract": "XX.{ko|en}.{light|dark}.png",
-  "chapters": 25,
-  "assetCount": 100,
+  "chapters": 30,
+  "assetCount": 120,
   "scientificResults": "Original numerical plots, GIFs, fields and densities were not generatively edited.",
   "assets": [
     {
@@ -1551,6 +1551,58 @@
       "sha256": "24e124f328ce333d7753f364d3c258ea5787b3ec64a7625e3913197f8ac10214",
       "generationMethod": "Procedural Matplotlib orthographic scientific schematic",
       "generationPrompt": "220 nm SOI 4-port microring add-drop wavelength filter showing input/through and drop/add silicon buses coupled across a resonant racetrack ring; explanatory concept schematic.",
+      "review": "Geometry, labels and light/dark variants inspected; explanatory concept only."
+    },
+    {
+      "file": "34.en.dark.png",
+      "chapter": "34",
+      "locale": "en",
+      "theme": "dark",
+      "width": 1620,
+      "height": 972,
+      "bytes": 147530,
+      "sha256": "a452df27774348bed9edbd1967367a1b3ef4e74bf4a214ebc177e55612d3a9ca",
+      "generationMethod": "Procedural Matplotlib orthographic scientific schematic",
+      "generationPrompt": "Full-circuit 220 nm SOI WDM switch-filter photonic integrated circuit combining a thermo-optic MMI-MZI gate switch, an interconnect S-bend, and a tunable 4-port microring add-drop wavelength filter; explanatory concept schematic.",
+      "review": "Geometry, labels and light/dark variants inspected; explanatory concept only."
+    },
+    {
+      "file": "34.en.light.png",
+      "chapter": "34",
+      "locale": "en",
+      "theme": "light",
+      "width": 1620,
+      "height": 972,
+      "bytes": 142161,
+      "sha256": "c0ad8f8f13f52275673d9ba46621a35889b7fc54852343f722ed5c5c2dbdb7fa",
+      "generationMethod": "Procedural Matplotlib orthographic scientific schematic",
+      "generationPrompt": "Full-circuit 220 nm SOI WDM switch-filter photonic integrated circuit combining a thermo-optic MMI-MZI gate switch, an interconnect S-bend, and a tunable 4-port microring add-drop wavelength filter; explanatory concept schematic.",
+      "review": "Geometry, labels and light/dark variants inspected; explanatory concept only."
+    },
+    {
+      "file": "34.ko.dark.png",
+      "chapter": "34",
+      "locale": "ko",
+      "theme": "dark",
+      "width": 1620,
+      "height": 972,
+      "bytes": 148311,
+      "sha256": "3f3ebbdd7017d2f65692b96ca9579ea8d229857d7adfe721e86c226d6a22d500",
+      "generationMethod": "Procedural Matplotlib orthographic scientific schematic",
+      "generationPrompt": "Full-circuit 220 nm SOI WDM switch-filter photonic integrated circuit combining a thermo-optic MMI-MZI gate switch, an interconnect S-bend, and a tunable 4-port microring add-drop wavelength filter; explanatory concept schematic.",
+      "review": "Geometry, labels and light/dark variants inspected; explanatory concept only."
+    },
+    {
+      "file": "34.ko.light.png",
+      "chapter": "34",
+      "locale": "ko",
+      "theme": "light",
+      "width": 1620,
+      "height": 972,
+      "bytes": 143140,
+      "sha256": "799dd91679d68a82f0f261c73f82b19346057dd81b91c8dcc0fe1a4b882ce750",
+      "generationMethod": "Procedural Matplotlib orthographic scientific schematic",
+      "generationPrompt": "Full-circuit 220 nm SOI WDM switch-filter photonic integrated circuit combining a thermo-optic MMI-MZI gate switch, an interconnect S-bend, and a tunable 4-port microring add-drop wavelength filter; explanatory concept schematic.",
       "review": "Geometry, labels and light/dark variants inspected; explanatory concept only."
     }
   ],

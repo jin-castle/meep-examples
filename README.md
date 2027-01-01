@@ -3,7 +3,7 @@
 Meep (FDTD) 공식 예제 해설 시리즈 — 입문자용. 사이트: https://jin-castle.github.io/meep-examples/ · 영문 블로그 시리즈 (30편): https://materialagenteer.tistory.com/category/Open-Source%20Simulations
 
 A beginner-friendly walkthrough of the official [Meep](https://meep.readthedocs.io/) examples, ordered like a 10-week applied-electromagnetics course (post number = week − 1; weeks 2–10 → posts 01–09), followed by season 2 (posts 10–16: the journey of a point source, from a mirror to light extraction and the far field).
-Full Korean and English editions, with shared scientific results and English code comments. Published numerical results retain their execution records; new lessons can reuse those saved runs with explicit source hashes. The current catalog has 29 numbered examples and two topic pages. Numbers reserved by earlier posts are retained.
+Full Korean and English editions, with shared scientific results and English code comments. Published numerical results retain their execution records; new lessons can reuse those saved runs with explicit source hashes. The current catalog has 30 numbered examples and two topic pages. Numbers reserved by earlier posts are retained.
 
 | # | Post | Script | Key numbers (Meep 1.33.0) |
 |---|------|--------|---------------------------|
@@ -36,6 +36,7 @@ Full Korean and English editions, with shared scientific results and English cod
 | 31 | 220 nm SOI 1×2 MMI 분배기와 GDSII — gdsfactory 테이퍼·팬아웃 `.gds` (`W_mmi = 2.50 µm`), 3D 자기결상 및 C-band 평탄도 | `code/soi_mmi1x2_gds.py` | L_mmi = 5.5 µm (`soi_mmi1x2_5050.gds`, R_min = 6.31 µm): 3D o2 48.97% / o3 48.97% (EL 0.090 dB, 1500–1600 nm flat 47.7–49.3%); L_mmi = 11.5 µm center re-focus dip 15.84% |
 | 32 | 220 nm SOI 열광학 MZI 스위치와 GDSII — gdsfactory 다층 `.gds` (`1×2` MMI + `TiN` 히터 팔), 3D `0–2π` 스위칭 및 광대역 소광비 | `code/soi_mzi_switch_gds.py` | `soi_mzi_switch.gds` (R_min = 5.44 µm): 3D ON (Δφ=0) 91.56% (IL 0.383 dB) -> OFF (Δφ=π, +33.5 K on 120 µm) 0.92% (ER 20.0 dB, C-band ON 86.1–93.0%) |
 | 33 | 220 nm SOI 마이크로링 Add-Drop 필터와 GDSII — gdsfactory 4-포트 `.gds` (`R = 3.60 µm, L_x = 5.50 µm`), 3D 결합 간격 스윕·임계 결합·FSR·Q | `code/soi_microring_add_drop_gds.py` | gap = 135 nm (`soi_microring_add_drop.gds`): 3D Drop 91.44% / Through 0.40% (Ext 24.0 dB, FWHM 2.35 nm, Q = 658, FSR = 17.29 nm vs theory 18.05 nm); gap = 155 nm Q = 834 |
+| 34 | 전체 회로 220 nm SOI WDM 스위치-필터 PIC와 GDSII — 다중 소자 `.gds` (`63.4 × 12.4 µm`, MZI 게이트 + S-Bend + 가변 링), 3D 전체 회로 링크 버짓·`+FSR/2` 스왑 | `code/soi_wdm_switch_filter_pic_gds.py` | `soi_wdm_switch_filter_pic.gds`: Stage 1+2 93.18% -> Full-PIC Ch-A Drop 84.76% (`Q = 601`, `FSR = 16.92 nm`); `+FSR/2` Swap (`+123 K`): Ch-B Drop 83.01% / Ch-A Through 88.08%; MZI Gate OFF: 0.41% (`23.1 dB` ER) |
 | topic | Metalens 위상 지도와 PB 위상 — 이상적 렌즈 위상, 2π 접기, 격자 샘플링 (`/metalens/`) | `code/metalens_*.py` (numpy, no Meep) | 1D scalar check: sampled PB phase focuses with FWHM 499 nm vs 493 nm for the continuous ideal phase (peak 0.95); the opposite circular polarization diverges |
 
 ## Learning routes
